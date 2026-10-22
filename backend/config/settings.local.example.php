@@ -2,17 +2,33 @@
 
 /**
  * Copy to settings.local.php (not committed).
- * Production credentials for database `seven12`.
+ * Override credentials per hospital; each `name` must stay on its own database.
  */
 return [
     'debug' => false,
     'db' => [
-        'connection' => 'seven12',
+        'connection' => 'daryeel_hospital',
         'connections' => [
-            'seven12' => [
+            'daryeel_hospital' => [
                 'host' => 'localhost',
                 'port' => '3306',
-                'name' => 'seven12',
+                'name' => 'Daryeel_Hospital',
+                'user' => 'YOUR_DB_USER',
+                'pass' => 'YOUR_DB_PASSWORD',
+                'charset' => 'utf8mb4',
+            ],
+            'weylow_hospital' => [
+                'host' => 'localhost',
+                'port' => '3306',
+                'name' => 'Weylow_Hospital',
+                'user' => 'YOUR_DB_USER',
+                'pass' => 'YOUR_DB_PASSWORD',
+                'charset' => 'utf8mb4',
+            ],
+            'alla_aamin_hospital' => [
+                'host' => 'localhost',
+                'port' => '3306',
+                'name' => 'Alla_Aamin_Hospital',
                 'user' => 'YOUR_DB_USER',
                 'pass' => 'YOUR_DB_PASSWORD',
                 'charset' => 'utf8mb4',

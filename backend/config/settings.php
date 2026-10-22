@@ -5,13 +5,13 @@
  * Secrets / overrides: settings.local.php or project-root .env
  */
 $settings = [
-    'name' => 'seven12  Pharmacy & Clinic',
-    'env' => 'seven12',
+    'name' => 'Daryeel Hospital',
+    'env' => 'daryeel_hospital',
     'debug' => true,
     'url' => '',
-    'key' => 'seven12-erp-local',
+    'key' => 'dabiib-hospital-lms-local',
     'timezone' => 'Africa/Mogadishu',
-    'session_name' => 'ERP_Seven12',
+    'session_name' => 'ERP_Daryeel_Hospital',
     /** Set true on production if you want IP/username throttling and account lockouts. */
     'login_rate_limit' => false,
     'login_max_attempts' => 5,
@@ -19,31 +19,67 @@ $settings = [
     'lock_minutes' => 15,
     'upload_max_kb' => 5120,
     /**
-     * Optional host → profile map. Default connection is the live clinic /
-     * pharmacy database `seven12` (the one with the real stock, sales and
-     * customer data). The `look90` connection below is kept as the rollback /
-     * inspection target for the old clothing-era copy.
-     * DB_* in .env always wins when set.
+     * Host → hospital profile. Each hostname maps to exactly one DB connection
+     * and its own session cookie name so logins/data never mix between hospitals.
+     * CLI / cron: set DB_CONNECTION in .env (daryeel_hospital | weylow_hospital | alla_aamin_hospital).
+     * DB_* in .env overrides host/port/user/pass for the active profile only.
      */
     'host_profiles' => [
-        'look90.qanciye.somwavesolutions.com' => [
-            'connection' => 'seven12',
-            'name' => 'seven12  Pharmacy & Clinic',
-            'session_name' => 'ERP_Seven12',
+        'daryeel-hospital.local' => [
+            'connection' => 'daryeel_hospital',
+            'name' => 'Daryeel Hospital',
+            'session_name' => 'ERP_Daryeel_Hospital',
+        ],
+        'weylow-hospital.local' => [
+            'connection' => 'weylow_hospital',
+            'name' => 'Weylow Hospital',
+            'session_name' => 'ERP_Weylow_Hospital',
+        ],
+        'alla-aamin-hospital.local' => [
+            'connection' => 'alla_aamin_hospital',
+            'name' => 'Alla Aamin Hospital',
+            'session_name' => 'ERP_Alla_Aamin_Hospital',
         ],
         'localhost' => [
-            'connection' => 'seven12',
-            'name' => 'seven12  Pharmacy & Clinic',
+            'connection' => 'daryeel_hospital',
+            'name' => 'Daryeel Hospital',
+            'session_name' => 'ERP_Daryeel_Hospital',
         ],
         '127.0.0.1' => [
-            'connection' => 'seven12',
-            'name' => 'seven12  Pharmacy & Clinic',
+            'connection' => 'daryeel_hospital',
+            'name' => 'Daryeel Hospital',
+            'session_name' => 'ERP_Daryeel_Hospital',
         ],
     ],
-    /** Single DB connection for this project */
+    /** Hospital DB connections — one schema per hospital, never shared */
     'db' => [
-        'connection' => 'seven12',
+        'connection' => 'daryeel_hospital',
         'connections' => [
+            'daryeel_hospital' => [
+                'host' => '127.0.0.1',
+                'port' => '3306',
+                'name' => 'Daryeel_Hospital',
+                'user' => 'root',
+                'pass' => '',
+                'charset' => 'utf8mb4',
+            ],
+            'weylow_hospital' => [
+                'host' => '127.0.0.1',
+                'port' => '3306',
+                'name' => 'Weylow_Hospital',
+                'user' => 'root',
+                'pass' => '',
+                'charset' => 'utf8mb4',
+            ],
+            'alla_aamin_hospital' => [
+                'host' => '127.0.0.1',
+                'port' => '3306',
+                'name' => 'Alla_Aamin_Hospital',
+                'user' => 'root',
+                'pass' => '',
+                'charset' => 'utf8mb4',
+            ],
+            /** Legacy profiles (other deployments); not used unless DB_CONNECTION is set */
             'seven12' => [
                 'host' => '127.0.0.1',
                 'port' => '3306',
@@ -52,11 +88,6 @@ $settings = [
                 'pass' => '',
                 'charset' => 'utf8mb4',
             ],
-            /**
-             * Reference / rollback only: the clothing-era copy. Several of its
-             * tables have no PRIMARY KEY or AUTO_INCREMENT (partial dump
-             * import), so it is never the default — see docs/SEVEN12-DATABASE.md.
-             */
             'look90' => [
                 'host' => '127.0.0.1',
                 'port' => '3306',
