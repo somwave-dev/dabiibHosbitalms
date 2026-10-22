@@ -1,0 +1,103 @@
+<?php
+
+class Autoloader
+{
+    private static array $map = [
+        'Env' => 'helpers/Env.php',
+        'DB' => 'helpers/DB.php',
+        'Response' => 'helpers/Response.php',
+        'Request' => 'helpers/Request.php',
+        'Router' => 'helpers/Router.php',
+        'AppException' => 'helpers/AppException.php',
+        'Logger' => 'helpers/Logger.php',
+        'Csrf' => 'helpers/Csrf.php',
+        'Context' => 'helpers/Context.php',
+        'DocumentNumber' => 'helpers/DocumentNumber.php',
+        'XlsxWriter' => 'helpers/XlsxWriter.php',
+        'ImportService' => 'services/ImportService.php',
+        'HistoricalImportService' => 'services/HistoricalImportService.php',
+        'ImportController' => 'controllers/ImportController.php',
+        'Money' => 'helpers/Money.php',
+        'ImageOptimizer' => 'helpers/ImageOptimizer.php',
+        'UniqueCheck' => 'helpers/UniqueCheck.php',
+        'Validator' => 'validators/Validator.php',
+        'AuthMiddleware' => 'middleware/AuthMiddleware.php',
+        'AuthorizationService' => 'services/AuthorizationService.php',
+        'AuditService' => 'services/AuditService.php',
+        'NotificationService' => 'services/NotificationService.php',
+        'InventoryService' => 'services/InventoryService.php',
+        'AccountingService' => 'services/AccountingService.php',
+        'MoneyAccountService' => 'services/MoneyAccountService.php',
+        'CashSessionService' => 'services/CashSessionService.php',
+        'PaymentService' => 'services/PaymentService.php',
+        'OtherReceiptService' => 'services/OtherReceiptService.php',
+        'PurchaseService' => 'services/PurchaseService.php',
+        'SalesService' => 'services/SalesService.php',
+        'TransferService' => 'services/TransferService.php',
+        'ReportService' => 'services/ReportService.php',
+        'ReportAccounting' => 'services/ReportAccounting.php',
+        'ArApService' => 'services/ArApService.php',
+        'IntegrityService' => 'services/IntegrityService.php',
+        'StatementService' => 'services/StatementService.php',
+        'InventoryCostService' => 'services/InventoryCostService.php',
+        'JournalPostingGuard' => 'services/JournalPostingGuard.php',
+        'SalesInvoiceScope' => 'helpers/SalesInvoiceScope.php',
+        'SalesInvoiceSource' => 'helpers/SalesInvoiceSource.php',
+        'DocReference' => 'helpers/DocReference.php',
+        'DocViewToken' => 'helpers/DocViewToken.php',
+        'AuthService' => 'services/AuthService.php',
+        'ProductService' => 'services/ProductService.php',
+        'ProductImageService' => 'services/ProductImageService.php',
+        'VariantService' => 'services/VariantService.php',
+        'DashboardService' => 'services/DashboardService.php',
+        'PrivilegeService' => 'services/PrivilegeService.php',
+        'BrandingService' => 'services/BrandingService.php',
+        'DatabaseMaintenanceService' => 'services/DatabaseMaintenanceService.php',
+        'MailService' => 'services/MailService.php',
+        // Clinic / pharmacy layer (healthcare on top of the ERP core)
+        'ClinicService' => 'services/ClinicService.php',
+        'PatientService' => 'services/PatientService.php',
+        'DoctorService' => 'services/DoctorService.php',
+        'AppointmentService' => 'services/AppointmentService.php',
+        'VisitService' => 'services/VisitService.php',
+        'ClinicalFindingService' => 'services/ClinicalFindingService.php',
+        'PrescriptionService' => 'services/PrescriptionService.php',
+        'PharmacyService' => 'services/PharmacyService.php',
+        'LaboratoryService' => 'services/LaboratoryService.php',
+        'LabCatalogService' => 'services/LabCatalogService.php',
+        'CrudRepository' => 'repositories/CrudRepository.php',
+        // Staff register: one list of specializations shared by every staff form.
+        'SpecializationService' => 'services/SpecializationService.php',
+
+        'AuthController' => 'controllers/AuthController.php',
+        'DashboardController' => 'controllers/DashboardController.php',
+        'CrudController' => 'controllers/CrudController.php',
+        'ProductController' => 'controllers/ProductController.php',
+        'VariantController' => 'controllers/VariantController.php',
+        'InventoryController' => 'controllers/InventoryController.php',
+        'PurchaseController' => 'controllers/PurchaseController.php',
+        'PresenceService' => 'services/PresenceService.php',
+        'SalesController' => 'controllers/SalesController.php',
+        'TransferController' => 'controllers/TransferController.php',
+        'AccountingController' => 'controllers/AccountingController.php',
+        'StatementController' => 'controllers/StatementController.php',
+        'MoneyAccountController' => 'controllers/MoneyAccountController.php',
+        'CashSessionController' => 'controllers/CashSessionController.php',
+        'ReportController' => 'controllers/ReportController.php',
+        'SystemController' => 'controllers/SystemController.php',
+        'SyncController' => 'controllers/SyncController.php',
+        'RealtimeService' => 'services/RealtimeService.php',
+        'SearchController' => 'controllers/SearchController.php',
+        'PresenceController' => 'controllers/PresenceController.php',
+        'ClinicController' => 'controllers/ClinicController.php',
+    ];
+
+    public static function register(string $base): void
+    {
+        spl_autoload_register(static function (string $class) use ($base) {
+            if (isset(self::$map[$class])) {
+                require_once $base . '/' . self::$map[$class];
+            }
+        });
+    }
+}

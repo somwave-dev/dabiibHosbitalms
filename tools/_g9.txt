@@ -1,0 +1,12 @@
+﻿clinic.js:124: if (parts[0]) return Pages.patientView(parts[0]);
+clinic.js:823: Pages.patientView = async function (id) {
+clinic.js:1824: Pages.visits = async function (parts) {
+clinic.js:1825: if (parts[0]) return Pages.visitView(parts[0]);
+clinic.js:2516: Pages.visitView = async function (id) {
+clinic.js:2726: Pages.liveReload(() => Pages.visitView(id));
+pages.js:123: *   Pages.liveReload(() => Pages.visitView(id));
+391: foot = footer('#/visits/' + id, 'Open consultation');
+516: <td>${UI.idLink(v.visit_no, { href: '#/visits/' + v.id })}</td>
+1594: if (visitId) location.hash = '#/visits/' + visitId;
+1782: <td>${UI.idLink(v.visit_no, { href: '#/visits/' + v.id })}</td>
+1842: { title: 'Visit No', data: 'visit_no', render: (v, _, r) => UI.idLink(v, { href: '#/visits/' + r.id }) },

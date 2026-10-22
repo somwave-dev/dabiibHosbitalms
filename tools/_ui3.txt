@@ -1,0 +1,93 @@
+﻿lab order UI check ΓÇö http://localhost:8080/seven12/frontend/#/laboratory/orders
+
+pass  probe admin signs in through the UI
+pass  New lab order button opens the redesigned modal
+pass  modal renders as the large xl dialog  ΓÇö modal-dialog erp-modal-xl  modal-dialog-centered modal-dialog-scrollable
+   viewport: 1440 | doc: 1440 | dpr: 1 | <=1100px media: false | app.css linked: true | app.css rules: 1927 | xl rule: true
+pass  dialog is 90-95vw wide on a 1440px screen  ΓÇö 1320px
+pass  desktop shows the two-column layout  ΓÇö columns=2
+pass  every seeded test is rendered as a picker card  ΓÇö 3 cards / 3 active tests
+pass  cards sit in a responsive grid of 4ΓÇô5 per row  ΓÇö columns=4
+pass  rows are grouped under their real categories  ΓÇö 3 headings / 3 used: __Probe Biochemistry, __Probe Haematology, Microbiology
+pass  a card carries name, code/specimen, range/unit and price  ΓÇö __Probe Blood Glucose | PGLU ┬╖ Blood | N: 70-110 ┬╖ mg/dL | 5.00
+pass  header carries the lab icon and a checked create button
+pass  create button starts disabled; summary starts empty
+pass  search box and notes keep their placeholders
+pass  priority stays the original `priority` field
+pass  patient section asks for a patient first
+pass  search filters the catalogue live  ΓÇö 1 cards: __Probe Blood Glucose
+pass  a search with no hit explains itself
+pass  clearing the search restores every card
+pass  Select2 search finds the patient by MRN  ΓÇö __UI Probe Patient__#39 ┬╖ UI-PROBE-1 ┬╖ 0771-555-889
+pass  the picker stores the patient id  ΓÇö 39
+pass  patient card is dynamic: name, MRN, age, sex, phone, blood group, address  ΓÇö _P __UI Probe Patient__ UI-PROBE-1 Medical recordUI-PROBE-1Age48 yrs GenderFemalePhone0771-555-889 Blood group
+pass  patient card uses small icons for each field  ΓÇö 7 meta chips
+pass  summary shows the compact patient block  ΓÇö __UI Probe Patient__ Medical recordUI-PROBE-1 Patient ID#39 Age / Sex48 yrs / Female Phone
+pass  clicking a card selects the test  ΓÇö __Probe Blood Glucose
+pass  selected card is tinted and outlined  ΓÇö oklab(0.210081 -0.00294439 -0.0316202)
+pass  summary picked the test up with price and category  ΓÇö __Probe Blood Glucose ┬╖ 5.00 ┬╖ PGLU ┬╖ Blood ┬╖ N: 70-110
+pass  subtotal, tax and total follow the selection  ΓÇö sub=5.00 tax=0.00 total=5.00
+pass  create button unlocks once a patient and a test are chosen
+pass  three selected tests are all listed  ΓÇö rows=3 cards=3
+pass  total equals the sum of the three prices  ΓÇö 11 = 5 + 6
+pass  counter reports how many are selected  ΓÇö 3 tests ┬╖ 3 selected
+pass  clicking a selected card deselects it  ΓÇö rows=2
+pass  and it can be selected again without duplicating
+pass  Remove deletes just that test and recalculates  ΓÇö 3 ΓåÆ 2 rows, 11 ΓåÆ 5
+pass  priority chips update the original priority field  ΓÇö {"priority":"urgent","urgentOn":true,"routineOn":false}
+pass  1366px: side-by-side columns  ΓÇö cols=2 stacked=false
+pass  1366px: no horizontal scrolling  ΓÇö overflow=0px
+pass  1366px: modal stays inside the viewport  ΓÇö dialog=1284px
+pass  1366px: the card grid stays multi-column  ΓÇö columns=4
+pass  1024px: summary stacked under the tests  ΓÇö cols=1 stacked=true
+pass  1024px: no horizontal scrolling  ΓÇö overflow=0px
+pass  1024px: modal stays inside the viewport  ΓÇö dialog=983px
+pass  1024px: the card grid stays multi-column  ΓÇö columns=4
+pass  768px: summary stacked under the tests  ΓÇö cols=1 stacked=true
+pass  768px: no horizontal scrolling  ΓÇö overflow=0px
+pass  768px: modal stays inside the viewport  ΓÇö dialog=758px
+pass  390px: summary stacked under the tests  ΓÇö cols=1 stacked=true
+pass  390px: no horizontal scrolling  ΓÇö overflow=0px
+pass  390px: modal stays inside the viewport  ΓÇö dialog=380px
+pass  390px: the card grid collapses to 1ΓÇô2 columns instead of scrolling  ΓÇö columns=1 meta=block
+pass  create button shows a loading state while saving
+pass  success notification is shown
+pass  page was not reloaded (SPA refresh only)
+pass  order exists in the database for that patient  ΓÇö LAB-00008
+pass  order carries every selected test  ΓÇö 2 items / 2 expected
+pass  order total matches the summary  ΓÇö 5 / 5
+pass  priority and notes persisted  ΓÇö urgent ┬╖ UI probe: fasting sample
+pass  order number appears in the refreshed list  ΓÇö LAB-00008
+pass  list was repopulated without a reload
+pass  order detail lists every test with its flow counters  ΓÇö 2 rows ┬╖ Tests 2 / Completed 0 / On the bench 0 / Not started 2
+pass  a fresh order offers Collect, Enter result and Update status on every test  ΓÇö collect=2 status=2 result=2 of 2
+pass  the derived order status starts as Pending  ΓÇö Pending
+pass  Collect asks before it changes the sample  ΓÇö Mark sample collected?
+pass  Collect stores Sample collected and the order status follows it  ΓÇö sample_collected ┬╖ order sample_collected
+pass  only the collected test loses its Collect button  ΓÇö 1 left, first row collect=0, result=1
+pass  the picker lists only the transitions the backend allows  ΓÇö processing, sample_rejected, sample_lost, patient_left, patient_did_not_return, cancelled
+pass  a status that must be justified marks its reason as required  ΓÇö required=true ┬╖ Sample collected
+pass  an unjustified status cannot be saved
+pass  a failed sample immediately offers a new one  ΓÇö Request a new sample?
+pass  the failed sample keeps its own row in the same order  ΓÇö 47 of 2 item(s)
+pass  the test now waits for a new sample, with the reason stored  ΓÇö recollection_required ┬╖ Sample lost in laboratory
+pass  the recollection request is stamped and counted  ΓÇö 1 attempt(s) ┬╖ 2026-10-21 20:08:51
+pass  the order stays open and is now Processing  ΓÇö processing ┬╖ LAB-00008
+pass  the counters and the list badge surface the exception  ΓÇö {"tests":2,"pending":1,"in_progress":0,"completed":0,"exceptions":1,"closed":0} | 1
+pass  no charge was refunded, reversed or rewritten  ΓÇö 5 / 5
+pass  the status history keeps every step, with reason and user  ΓÇö 6 events: Recollection requested21-10-2026 20:08 Test: ~ Sample collected ΓåÆ Processing21-10-2026 20:0 ~ Sample collected ΓåÆ Sample lost21-10-2026 20: ~ Pending ΓåÆ Sample collected21-10-2026 20:08 b ~ Pending ΓåÆ Sample collected21-10-2026 20:08 T ~ Order raised21-10-2026 20:08 by Lab UI Probe
+pass  a test awaiting a new sample cannot receive a result  ΓÇö result=0 collect="Collect new sample"
+pass  collecting the new sample never duplicates the test  ΓÇö 2 item(s), same id=true, attempt 1
+pass  the recollection count survives the new sample and the total is intact  ΓÇö sample_collected ┬╖ 5
+pass  a status that needs a reason is refused without one  ΓÇö 422 A reason is required to mark a test as "Sample rejected"
+pass  a test cannot be completed without a result  ΓÇö 422 A test is completed by entering its result ΓÇö use Enter result
+pass  an order cannot be cancelled without a reason  ΓÇö 422 A reason is required to cancel a lab order
+pass  the refused attempts changed nothing  ΓÇö sample_collected ┬╖ order sample_collected
+pass  the only log noise is the refusals we provoked on purpose  ΓÇö 4 entr(y/ies)
+pass  no uncaught JavaScript errors
+pass  no console errors
+pass  only the expected logged-out 401 hit the network log  ΓÇö log: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+
+cleanup: removed 1 order(s), 1 patient(s), 1 probe user(s)
+pass  no probe rows left behind  ΓÇö {"probe_users":0,"probe_patients":0,"probe_tests":0,"lab_orders":0,"lab_order_items":0,"lab_test_categories":1,"lab_tests":1,"patients":11}
+result: 87 passed, 0 failed

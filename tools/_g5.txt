@@ -1,0 +1,32 @@
+﻿C:\xampp\htdocs\seven12\frontend\assets\js\core\datatables.js:357: rowActions(row, items = []) {
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic-lab.js:1762: DT.actionCol((r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic-lab.js:1779: DT.actionCol((r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic-pharmacy.js:158: rowActions: (r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic-pharmacy.js:377: rowActions: (r) => {
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic-pharmacy.js:381: return DT.rowActions(r, acts);
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic-pharmacy.js:527: rowActions: (r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic.js:165: rowActions: (r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic.js:1432: rowActions: (r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic.js:1627: rowActions: (r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\clinic.js:1849: rowActions: (r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\medicines.js:89: DT.actionCol((row) => DT.rowActions(row, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\more.js:356: DT.actionCol((r) => DT.rowActions(r, [{ act: 'view', title: 'View', icon: 'bi-eye' }])),
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\more.js:449: { ...DT.actionCol((r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\more.js:478: return DT.rowActions(r, items);
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\more.js:531: return DT.rowActions(r, items);
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\more.js:1524: canManage ? DT.actionCol((r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\more.js:2620: DT.actionCol((a) => DT.rowActions(a, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\more.js:2791: DT.actionCol((r) => DT.rowActions(r, actionsFor(r, 'branch'))),
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\more.js:2812: DT.actionCol((r) => DT.rowActions(r, actionsFor(r, 'store'))),
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\ops.js:475: DT.actionCol((r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\ops.js:645: DT.actionCol((t) => DT.rowActions(t, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\ops.js:889: return DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\ops.js:1018: DT.actionCol((r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\ops.js:1398: return DT.rowActions(r, acts);
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\ops.js:2397: return DT.rowActions(r, acts);
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\pages.js:908: DT.actionCol((r) => cfg.rowActions ? cfg.rowActions(r) : `<a class="btn btn-sm btn-outline-primary" href="${cfg.hashBase}/${r.id}">Open</a>`),
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\pages.js:1787: DT.actionCol((r) => DT.rowActions(r, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\pages.js:2149: DT.actionCol((e) => DT.rowActions(e, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\products.js:134: DT.actionCol((row) => DT.rowActions(row, [
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\reports.js:1339: cols.push(DT.actionCol((row) => DT.rowActions(
+C:\xampp\htdocs\seven12\frontend\assets\js\pages\users.js:69: return DT.rowActions(r, items);

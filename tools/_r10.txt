@@ -1,0 +1,29 @@
+﻿  ok   no invoice reads as a dash  ΓÇö <span class="text-muted" title="No sales invoice for these medicines yet">ΓÇö</span>
+  ok   a draft invoice is labelled Draft  ΓÇö <span title="Draft invoice ΓÇö post it in Sales to take payment"><span class="status-badge status-draft"><i class="bi bi-pencil"></i> Draft</span></span>
+  ok   an unpaid invoice is labelled Unpaid  ΓÇö <span title="Paid 0.00 of 10.00"><span class="status-badge status-unpaid"><i class="bi bi-exclamation-circle"></i> Unpaid</span></span>
+  ok   a half-paid invoice is labelled Partial  ΓÇö <span title="Paid 4.00 of 10.00"><span class="status-badge status-partial"><i class="bi bi-hourglass-split"></i> Partial</span></span>
+  ok   a settled invoice is labelled Paid  ΓÇö <span title="Paid 10.00 of 10.00"><span class="status-badge status-paid"><i class="bi bi-check-circle"></i> Paid</span></span>
+  ok   a voided invoice says Void  ΓÇö <span class="status-badge status-void"><i class="bi bi-slash-circle"></i> Void</span>
+  ok   an overdue unpaid invoice still reads Unpaid  ΓÇö <span title="Paid 0.00 of 10.00"><span class="status-badge status-unpaid"><i class="bi bi-exclamation-circle"></i> Unpaid</span></span>
+  ok   the badge carries the amount tooltip  ΓÇö <span title="Paid 4.00 of 10.00"><span class="status-badge status-partial"><i class="bi bi-hourglass-split"></i> Partial</span></span>
+  ok   the bill cell links the invoice  ΓÇö <a class="table-id-link" href="#/sales/invoices/12">INV-12</a>
+  ok   the bill cell prints the invoice number  ΓÇö <a class="table-id-link" href="#/sales/invoices/12">INV-12</a>
+  ok   an unbilled row shows a dash  ΓÇö <span class="text-muted">ΓÇö</span>
+  ok   the list renders
+  ok   the payment filter is on the page
+  ok   the filter offers Paid / Partial / Unpaid
+  ok   the table config was built  ΓÇö 9
+  ok   the list marks the dispensing status  ΓÇö No | Patient | Doctor | Date | Items | Dispensed | Dispensing | Bill | Payment
+  ok   the list shows the bill  ΓÇö No | Patient | Doctor | Date | Items | Dispensed | Dispensing | Bill | Payment
+  ok   the list shows the payment status  ΓÇö No | Patient | Doctor | Date | Items | Dispensed | Dispensing | Bill | Payment
+  ok   the payment column renders Paid for a settled invoice
+  ok   the payment column renders Partial for a part payment
+  ok   the payment column renders Unpaid for a posted bill
+  ok   the bill column links the invoice
+  ok   the filter binder is wired to the table
+  ok   choosing a payment status refilters the table  ΓÇö [{"payment":"partial"},{"payment":""}]
+  ok   choosing "All payments" clears the filter  ΓÇö [{"payment":"partial"},{"payment":""}]
+  ok   row actions still render  ΓÇö <div class="table-actions">
+      <button type="button" clas
+
+All prescription payment checks passed

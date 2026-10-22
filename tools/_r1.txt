@@ -1,0 +1,41 @@
+﻿  ok   modal rendered
+  ok   two-column request grid
+  ok   sticky summary panel
+  ok   searchable patient picker
+  ok   inline validation slot
+  ok   clear + print actions
+  ok   readiness hint
+  ok   submit text
+  ok   markup balanced
+  ok   tests grouped by category
+  ok   each category renders as a collapsible card
+  ok   checkbox cards
+  ok   normal range column
+  ok   unit column
+  ok   price column
+  ok   empty submit rejected
+  ok   empty submit shows inline error
+  ok   empty submit makes no API call
+  ok   selection updates the summary count
+  ok   selection updates subtotal
+  ok   selection updates tax
+  ok   selection updates total
+  ok   duplicate selection ignored
+  ok   second test adds up
+  ok   unselecting removes the line
+  ok   patient picker is wired
+  ok   print builds the request slip
+  ok   print embeds the clinic logo
+  ok   print embeds a draft-summary QR
+  ok   print uses bordered patient and item tables
+  ok   print names the patient
+  ok   print lists the selected test
+  ok   print shows the total
+  ok   print prints a calculated grand total
+  ok   print sends it to the printer
+  ok   clear empties the totals
+  ok   clear empties the summary
+  ok   clear unchecks the cards
+  ok   clear keeps the readiness hint
+
+All lab order checks passed

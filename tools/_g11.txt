@@ -1,0 +1,5 @@
+﻿3036: async modalForm(title, fieldsHtml, onSubmit, opts = {}) {
+3121: async viewModal(title, bodyHtml, opts = {}) {
+3122: this.disposeModalEl(document.getElementById('erpViewModal'));
+3126: <div class="modal fade erp-modal" id="erpViewModal" tabindex="-1">
+3138: const el = document.getElementById('erpViewModal');

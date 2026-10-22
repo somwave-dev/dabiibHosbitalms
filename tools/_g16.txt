@@ -1,0 +1,77 @@
+﻿217: check('probe admin signs in through the UI', await cdp.evaluate("!!(window.ERP && ERP.session)"));
+233: check('New lab order button opens the redesigned modal', opened);
+277: check('modal renders as the large xl dialog', shell.dialog.includes('erp-modal-xl'), shell.dialog);
+282: check('dialog is 90-95vw wide on a 1440px screen', shell.width >= 1320 && shell.width <= 1380, shell.width + 'px');
+283: check('desktop shows the two-column layout', shell.cols === 2, 'columns=' + shell.cols);
+284: check('every seeded test is rendered as a picker row', shell.cards === fix.active_tests, `${shell.cards} rows / ${fix.active_tests} active tests`);
+285: check('rows are grouped under their real categories', shell.badges.length === fix.categories_used,
+288: check('a row carries name, code, specimen, range, unit and price',
+291: check('header carries the lab icon and a checked create button', shell.titleIcon && /check2-circle/.test(shell.submitHtml));
+292: check('create button starts disabled; summary starts empty', shell.submitDisabled && shell.summaryEmpty);
+293: check('search box and notes keep their placeholders',
+295: check('priority stays the original `priority` field', shell.priorityField === 'priority');
+296: check('patient section asks for a patient first', /Select a patient to load their details/.test(shell.patientHint));
+305: check('search filters the catalogue live',
+310: check('a search with no hit explains itself', /No test matches/.test(await text('#labTestCats')));
+313: check('clearing the search restores every card',
+376: check('Select2 search finds the patient by MRN', pickedName.includes(fix.patient_mrn) || pickedName.includes(fix.patient_name), pickedName);
+377: check('the picker stores the patient id', patient.value === String(fix.patient_id), patient.value);
+378: check('patient card is dynamic: name, MRN, age, sex, phone, blood group, address',
+382: check('patient card uses small icons for each field', patient.metachips >= 6 && patient.avatar.length > 0, patient.metachips + ' meta chips');
+383: check('summary shows the compact patient block',
+413: check('clicking a card selects the test', first.on && first.checked, first.name);
+414: check('selected card is tinted and outlined', first.tint !== first.before && first.tint !== 'rgb(255, 255, 255)', first.tint);
+415: check('summary picked the test up with price and category',
+418: check('subtotal, tax and total follow the selection',
+421: check('create button unlocks once a patient and a test are chosen', first.disabled === false);
+437: check('three selected tests are all listed', three.rows === 3 && three.on === 3, `rows=${three.rows} cards=${three.on}`);
+438: check('total equals the sum of the three prices',
+441: check('counter reports how many are selected', /3 selected/.test(three.counter), three.counter);
+452: check('clicking a selected card deselects it', toggled.off && toggled.rowsOff === 2, 'rows=' + toggled.rowsOff);
+453: check('and it can be selected again without duplicating', toggled.on && toggled.rows === 3);
+470: check('Remove deletes just that test and recalculates',
+485: check('priority chips update the original priority field',
+508: check(`${width}px: ${expectCols === 2 ? 'side-by-side columns' : 'summary stacked under the tests'}`,
+510: check(`${width}px: no horizontal scrolling`, layout.overflow <= 1, 'overflow=' + layout.overflow + 'px');
+511: check(`${width}px: modal stays inside the viewport`, layout.dialog <= width, 'dialog=' + layout.dialog + 'px');
+513: check(`${width}px: the row drops code/specimen instead of scrolling`,
+526: check('create button shows a loading state while saving',
+530: check('success notification is shown', /Lab order created/.test(await text('body')));
+531: check('page was not reloaded (SPA refresh only)', (await cdp.evaluate("window.__erpNoReload === true")) === true);
+557: check('order exists in the database for that patient', !!saved && !saved.bad, createdOrderNo || JSON.stringify(saved));
+558: check('order carries every selected test', saved?.items === expectedTests, `${saved?.items} items / ${expectedTests} expected`);
+559: check('order total matches the summary', !!saved && !saved.bad && Math.abs(saved.total - expectedTotal) < 0.01, `${saved?.total} / ${expectedTotal}`);
+560: check('priority and notes persisted', !!saved && !saved.bad && saved.priority === 'urgent' && saved.notes === 'UI probe: fasting sample',
+562: check('order number appears in the refreshed list', !!saved && !saved.bad && (await text('#labTable')).includes(saved.order_no), saved?.order_no);
+563: check('list was repopulated without a reload', (await cdp.evaluate("document.querySelectorAll('#labTable tbody tr').length")) >= Math.min(rowsBefore + 1, 1));
+582: check('order detail lists every test with its flow counters',
+584: check('a fresh order offers Collect, Enter result and Update status on every test',
+587: check('the derived order status starts as Pending', bench.orderBadge === 'Pending', bench.orderBadge);
+592: check('Collect asks before it changes the sample', /Mark sample collected/i.test(await text('.swal2-title')), await text('.swal2-title'));
+625: check('Collect stores Sample collected and the order status follows it',
+628: check('only the collected test loses its Collect button',
+645: check('the picker lists only the transitions the backend allows',
+650: check('a status that must be justified marks its reason as required',
+655: check('an unjustified status cannot be saved', (await cdp.evaluate("!!document.getElementById('labNewStatus')")) === true);
+665: check('a failed sample immediately offers a new one', /Request a new sample/.test(prompt), prompt);
+692: check('the failed sample keeps its own row in the same order',
+694: check('the test now waits for a new sample, with the reason stored',
+697: check('the recollection request is stamped and counted',
+699: check('the order stays open and is now Processing',
+701: check('the counters and the list badge surface the exception',
+705: check('no charge was refunded, reversed or rewritten', after.total === saved.total, `${after.total} / ${saved.total}`);
+706: check('the status history keeps every step, with reason and user',
+713: check('a test awaiting a new sample cannot receive a result',
+732: check('collecting the new sample never duplicates the test',
+735: check('the recollection count survives the new sample and the total is intact',
+764: check('a status that needs a reason is refused without one',
+767: check('a test cannot be completed without a result',
+770: check('an order cannot be cancelled without a reason',
+773: check('the refused attempts changed nothing',
+777: check('the only log noise is the refusals we provoked on purpose',
+784: check('no uncaught JavaScript errors', hard.length === 0, hard.slice(0, 2).join(' || ').slice(0, 300));
+785: check('no console errors', pageErrors.length === 0, pageErrors.slice(0, 2).join(' || ').slice(0, 300));
+786: check('only the expected logged-out 401 hit the network log',
+789: check('browser check ran to completion', false, String(err && err.message ? err.message : err));
+798: check('no probe rows left behind',
+802: check('could read the post-run table counts', false, String(err.message).slice(0, 120));

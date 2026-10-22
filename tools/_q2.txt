@@ -1,0 +1,23 @@
+﻿node.exe : [eval]:1
+At line:1 char:29
++ ... cs\seven12; & node -e 'process.stdout.write("probe-ok\n")' 2>&1 | 
+Out ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([eval]:1:String) [], Remot 
+   eException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+process.stdout.write(probe-ok\n)
+                           ^^^
+
+SyntaxError: Invalid or unexpected token
+    at makeContextifyScript (node:internal/vm:185:14)
+    at compileScript (node:internal/process/execution:386:10)
+    at node:internal/process/execution:450:25
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:447:60)
+    at evalFunction (node:internal/process/execution:87:30)
+    at evalScript (node:internal/process/execution:99:3)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.16.0

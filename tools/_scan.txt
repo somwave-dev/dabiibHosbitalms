@@ -1,0 +1,11 @@
+﻿
+> frontend\assets\js\core\datatables.js:802:  server(selector, opts = {}) {
+  frontend\assets\js\core\datatables.js:803:    const el = this._el(selector);
+  frontend\assets\js\core\datatables.js:804:    if (!el || !window.jQuery) return null;
+  frontend\assets\js\core\datatables.js:805:    const extra = { ...(opts.extra || {}) };
+  frontend\assets\js\core\datatables.js:806:    const dt = this._init(el, {
+  frontend\assets\js\core\datatables.js:807:      ...this._base({ ...opts, ordering: opts.ordering === true }),
+  frontend\assets\js\core\datatables.js:808:      serverSide: true,
+
+
+

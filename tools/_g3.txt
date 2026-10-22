@@ -1,0 +1,27 @@
+﻿1055: frontendAppUrl(hashRoute) {
+1077: resolveDocumentQrUrl(data = {}) {
+1084: return this.frontendAppUrl('v/si/' + id + '?v=' + encodeURIComponent(token));
+1086: if (data.docRoute) return this.frontendAppUrl(data.docRoute);
+1090: if (k.includes('/')) return this.frontendAppUrl(k.endsWith('/' + id) ? k : k + '/' + id);
+1091: return this.frontendAppUrl(k + '/' + id);
+1095: if (title.includes('PURCHASE ORDER')) return this.frontendAppUrl('purchases/orders/' + id);
+1096: if (title.includes('GOODS RECEIPT')) return this.frontendAppUrl('purchases/receipts/' + id);
+1097: if (title.includes('PURCHASE RETURN')) return this.frontendAppUrl('purchases/returns/' + id);
+1098: if (title.includes('PURCHASE REQUEST')) return this.frontendAppUrl('purchases/requests/' + id);
+1099: return this.frontendAppUrl('purchases/invoices/' + id);
+1101: if (data.customer != null || inv.customer_id) return this.frontendAppUrl('sales/invoices/' + id);
+1105: async qrUrl(text) {
+1587: const link = saleId ? this.frontendAppUrl('sales/invoices/' + saleId) : '';
+1589: this.qrUrl(link || [sale.invoice_no || '', sale.total_amount || '', sale.invoice_date || ''].join('|')),
+1700: const link = this.resolveDocumentQrUrl(payload);
+1702: this.qrUrl(link || [inv.invoice_no || '', inv.total_amount || '', inv.invoice_date || ''].join('|')),
+app.js:253: window.addEventListener('hashchange', () => this.route());
+app.js:283: const pathPart = hash.split('?')[0];
+app.js:284: const parts = pathPart.split('/').filter(Boolean);
+app.js:285: const routeParts = parts.slice(1);
+app.js:547: const parts = cur.parts;
+app.js:1160: const parts = hash.split('/').filter(Boolean);
+app.js:1233: let routeParts = partsRoute;
+components.js:57: const parts = t.split('.');
+components.js:456: const parts = String(name || 'U').trim().split(/\s+/).filter(Boolean);
+components.js:1927: const genParts = [meta.generated_by, meta.generated_at].filter(Boolean);

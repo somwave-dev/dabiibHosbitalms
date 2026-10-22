@@ -1,0 +1,14 @@
+﻿  ok   the form opens with the auto option
+  ok   the purpose is filled from the invoice  ΓÇö medicine
+  ok   the hint says where it came from  ΓÇö <i class="bi bi-magic me-1"></i>Filled from invoice <strong>INV-00021</strong>: <strong>Medicine</strong> ΓÇö change it if this money settles something else.
+  ok   the payment posts with the detected purpose  ΓÇö "medicine"
+  ok   the receipt still allocates the invoice  ΓÇö [{"invoice_id":"21","amount":10,"invoice_no":"INV-00021","due":40}]
+  ok   a manual choice stays put  ΓÇö refund
+  ok   the manual purpose is the one saved  ΓÇö "refund"
+  ok   a consultation invoice fills Consultation  ΓÇö consultation
+  ok   no invoice leaves the purpose blank
+  ok   an unallocated receipt without a purpose is refused  ΓÇö Choose what the payment is for (medicine, consultation, refundΓÇª)
+  ok   a supplier payment defaults to Other  ΓÇö other
+  ok   the supplier hint explains the default  ΓÇö <i class="bi bi-magic me-1"></i>Supplier payment ΓÇö saved as <strong>Other</strong>. Change it if this settles something else.
+
+All auto-purpose checks passed

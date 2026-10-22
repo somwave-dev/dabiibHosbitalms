@@ -1,0 +1,32 @@
+﻿Laboratory specimen / unit catalogue check
+------------------------------------------------------------------------
+  PASS lab_catalog_options table exists
+  PASS one option per company + kind + name
+  PASS the controller actions exist
+  PASS the specimen routes are registered
+  PASS the unit routes are registered
+  PASS names are trimmed and spaces collapsed
+  PASS the comparison key folds case
+  PASS the first read seeds the common specimens  ΓÇö 11 options
+  PASS the starter list contains Whole Blood and Urine
+  PASS the first read seeds the common units  ΓÇö 18 options
+  PASS a specimen already used by a test is offered  ΓÇö Legacy Chk64b71bd2 blood
+  PASS a unit already used by a test is offered  ΓÇö legacy-u-64b71bd2
+  PASS a custom specimen is created  ΓÇö #514
+  PASS the saved name is normalised  ΓÇö Check Chk64b71bd2 swab transport
+  PASS the same name reuses the row (case + spaces)
+  PASS only one catalogue row exists for the name  ΓÇö 1 rows
+  PASS reloading the list keeps the new specimen
+  PASS a custom test unit is created  ΓÇö #515
+  PASS reloading the list keeps the new unit
+  PASS an over-long specimen is refused  ΓÇö Specimen names are limited to 80 characters
+  PASS an unknown list is refused  ΓÇö Unknown laboratory list
+  PASS an empty name is refused  ΓÇö Enter the test unit name
+  PASS a lab test saves the new specimen as text  ΓÇö Check Chk64b71bd2 swab transport
+  PASS a lab test saves the new unit as text  ΓÇö chk-u-64b71bd2
+  PASS the saved test reads back with both values
+  PASS the seeding is scoped to one company  ΓÇö 0 foreign rows
+  PASS the check left no catalogue row behind  ΓÇö 0 rows
+  PASS the check left no lab test behind  ΓÇö 0 rows
+------------------------------------------------------------------------
+OK  28/28 checks passed

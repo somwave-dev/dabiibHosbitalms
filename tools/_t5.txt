@@ -1,0 +1,27 @@
+﻿  ok   badge prescription: label  ΓÇö <span class="status-badge source-badge status-approved" title="Doctor Prescription"><i cla
+  ok   badge prescription: icon
+  ok   badge prescription: reference
+  ok   badge visit: label  ΓÇö <span class="status-badge source-badge status-posted" title="Hospital Visit"><i class="bi 
+  ok   badge visit: icon
+  ok   badge visit: reference
+  ok   badge pos: label  ΓÇö <span class="status-badge source-badge status-active" title="Pharmacy POS"><i class="bi bi
+  ok   badge pos: icon
+  ok   badge walk_in: label  ΓÇö <span class="status-badge source-badge status-pending" title="Walk-in Sale"><i class="bi b
+  ok   badge walk_in: icon
+  ok   badge sales_order: label  ΓÇö <span class="status-badge source-badge status-posted" title="Sales Order"><i class="bi bi-
+  ok   badge sales_order: icon
+  ok   badge sales_order: reference
+  ok   badge customer: label  ΓÇö <span class="status-badge source-badge status-inactive" title="Customer Sale"><i class="bi
+  ok   badge customer: icon
+  ok   badge unknown: label  ΓÇö <span class="status-badge source-badge status-inactive" title="Unknown / Legacy Source"><i
+  ok   badge unknown: icon
+  ok   flat API row is understood
+  ok   nested detail source is understood
+  ok   a missing source never renders empty
+  ok   the invoice list has a Source column
+  ok   the Source cell is rendered by the shared badge
+  ok   invoice details read the source payload
+  ok   details show the source label and reference
+  ok   the printed invoice shows the source
+
+All sales source checks passed

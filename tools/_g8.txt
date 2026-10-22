@@ -1,0 +1,9 @@
+﻿1250: .stmt-parties{display:flex;gap:14px;margin:0 0 14px}
+1251: .stmt-parties>div{flex:1;border:1px solid #64748b;padding:10px 12px;background:#fff}
+1252: .stmt-parties h3{margin:0 0 6px;font-size:11px;letter-spacing:.1em;color:#1e3a5f;text-transform:uppercase;font-weight:700}
+1253: .stmt-parties .who{font-size:15px;font-weight:700;margin:0 0 4px}
+1254: .stmt-parties .meta{font-size:12px;color:#1e293b;line-height:1.45;font-weight:600}
+1415: posSalesInvoiceInner(sale, qr, logoSrc) {
+1524: invoiceInner(data, qr, logoSrc) {
+1592: this.openA4View(this.wrapPrint(this.posSalesInvoiceInner(sale, qr, logoSrc), { paper: 'a4', title: sale.invoice_no || 'Sales invoice' }));
+1705: this.openA4View(this.wrapPrint(this.invoiceInner(data, qr, logoSrc), { paper: 'a4', title: inv.invoice_no || 'Invoice' }));

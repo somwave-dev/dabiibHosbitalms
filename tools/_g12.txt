@@ -1,0 +1,5 @@
+﻿1782: const canProcess = ERP.can('laborders.process');
+1783: const listColumns = ordersList ? [
+1816: const dt = DT.server('#labTable', {
+2314: const canProcess = ERP.can('laborders.process');
+2803: const canProcess = ERP.can('laborders.process');

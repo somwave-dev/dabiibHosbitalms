@@ -1,0 +1,13 @@
+﻿  ok   receipt was sent to the print preview
+  ok   letterhead says Official Receipt
+  ok   clinic name + address + phone
+  ok   receipt no + date
+  ok   patient name + phone
+  ok   payment for / method / status
+  ok   amount paid block
+  ok   cashier signature with the user
+  ok   thank-you line names the clinic
+  ok   receipt styles travel with the sheet
+  ok   money-out receipt says supplier + paid out
+
+All payment receipt checks passed

@@ -1,0 +1,29 @@
+﻿Consultation fee / payment purpose check
+------------------------------------------------------------------------
+  PASS payments gained a purpose column
+  PASS a known code is normalised
+  PASS an unknown code is dropped
+  PASS labels read like the UI
+  PASS the visit carries the doctor fee  ΓÇö fee 10.0000
+  PASS the fee is charged without ticking anything
+  PASS completing posts a sales invoice  ΓÇö invoice #425
+  PASS the invoice is for the fee  ΓÇö 10 expected
+  PASS the invoice says what it is (visit no. + doctor)  ΓÇö Consultation VIS-00011 ΓÇö ali ahmed Mohamed
+  PASS the fee payment was recorded  ΓÇö 10.0000
+  PASS the payment is marked as a consultation  ΓÇö consultation
+  PASS the payment names the doctor  ΓÇö Consultation VIS-00011 ΓÇö ali ahmed Mohamed
+  PASS a manual payment stores its purpose  ΓÇö medicine
+  PASS the register returns the purpose  ΓÇö medicine
+  PASS the register can print its label
+  PASS an explicit "do not charge" is respected
+  PASS a waived fee posts no invoice
+  PASS a booking can state "do not charge"
+  PASS the visit keeps the booked "do not charge"  ΓÇö visit says 0
+  PASS completing it posts no invoice
+  PASS the visit keeps the booked fee  ΓÇö fee 10.0000
+  PASS the visit keeps the booked discount  ΓÇö discount 5.0000
+  PASS the visit nets the booked amount  ΓÇö net 5.0000
+  PASS completing a booked visit charges the net booked amount  ΓÇö invoice 5.0000
+  PASS the check left no visit behind  ΓÇö 0 rows
+------------------------------------------------------------------------
+OK  25/25 checks passed

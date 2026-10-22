@@ -1,0 +1,25 @@
+﻿  ok   QR modal rendered for the order
+  ok   an order QR + two label QRs were generated  ΓÇö 3 QRs
+  ok   the order QR is a scan link, not raw patient data  ΓÇö https://clinic.test/frontend/#/laboratory/scan/LAB-20261004-REQ-00007-REQ-00007
+  ok   each test QR scans its own slip number
+  ok   no QR payload contains the patient name or MRN
+  ok   the modal shows the scan id and order number
+  ok   the modal offers Print QR
+  ok   the modal offers Print all labels
+  ok   each label has its own print action
+  ok   scan calls the resolution endpoint  ΓÇö /lab-orders/7, /lab-orders/scan/LAB-20261004-00011
+  ok   a tube scan opens the order with the test focused  ΓÇö #/laboratory/orders/7?item=11
+  ok   a bad code shows a clear error page
+  ok   the error page offers a way back
+  ok   the error page repeats the server message
+  ok   order id is parsed without the query string  ΓÇö {"id":"5","focus":"11"}
+  ok   the scanned item is passed to the order view  ΓÇö {"id":"5","focus":"11"}
+  ok   the scan route is reached with the token  ΓÇö LAB-20261004-REQ-00007-REQ-00007
+  ok   category sections use the card grid  ΓÇö 
+      <div class="lab-cat" data-category="Haematology" data-category-id="1">
+        <div class="lab-cat-head" data-cat
+  ok   no column head is printed over the grid
+  ok   category headers stay separate from the cards
+  ok   rows layout still offers the column head
+
+All laboratory QR checks passed

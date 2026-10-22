@@ -1,0 +1,3 @@
+﻿FAIL  every catalogue test is rendered as a card  (cards=0)
+FAIL  search also matches the category name  (cards=0)
+FAIL  clearing the search restores the catalogue

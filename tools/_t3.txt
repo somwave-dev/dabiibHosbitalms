@@ -1,0 +1,48 @@
+﻿  ok   results page rendered  ΓÇö 6496 chars
+  ok   page is named for results entry
+  ok   request no and date in the header
+  ok   Process action offered while pending
+  ok   Save results action offered
+  ok   patient / gender-age / phone / referring doctor / address
+  ok   patient values printed
+  ok   one numbered card per test
+  ok   result cards sit in the responsive grid
+  ok   normal range + unit per card
+  ok   price per card
+  ok   numeric field carries the unit suffix
+  ok   qualitative field is a picklist
+  ok   remarks box with the lab hint
+  ok   rejected sample is read-only
+  ok   two results posted  ΓÇö ["/lab-orders/7/items/11/result","/lab-orders/7/items/14/result"]
+  ok   posted to each item result endpoint  ΓÇö ["/lab-orders/7/items/11/result","/lab-orders/7/items/14/result"]
+  ok   numeric value travels with unit and range
+  ok   read-only card is never posted
+  ok   a QR deep link uses the canonical app URL helper  ΓÇö https://clinic.test/frontend/#/laboratory/orders/7
+  ok   an order QR carries only the opaque scan token  ΓÇö https://clinic.test/frontend/#/laboratory/scan/LAB-20261004-REQ-00007-LAB-00007
+  ok   a tube label QR scans its slip number
+  ok   a test-row QR keeps the item focus
+  ok   an abnormal numeric result is accepted, not rejected  ΓÇö 185
+  ok   the final report is a results report, not a request slip
+  ok   the report prints the saved result and an explicit pending marker
+  ok   an out-of-range result is flagged H
+  ok   the report shows units and reference ranges
+  ok   the report does not print prices
+  ok   an unassigned doctor reads Not assigned
+  ok   the report carries the order QR link and patient identifiers
+  ok   the report shows collection and verification facts
+  ok   the report shows the clinical notes
+  ok   lab items table rendered  ΓÇö 1552 chars
+  ok   every requested column is present
+  ok   rows carry category, range, price, author and date
+  ok   inactive item is marked, not hidden
+  ok   each row has an edit action
+  ok   lab item form headings in the requested order  ΓÇö [335,1569,2123,2622,6282,6762]
+  ok   form is titled Lab items registration exactly once  ΓÇö Lab items registration
+  ok   all requested inputs exist
+  ok   unit select says Select Unit Type
+  ok   status is a select with Active / Inactive
+  ok   specimen is a searchable select, not a free-text input
+  ok   both specimen and unit offer a compact + Add New panel
+  ok   code stays in the optional details block
+
+All lab page checks passed

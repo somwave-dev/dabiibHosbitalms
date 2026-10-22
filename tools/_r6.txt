@@ -1,0 +1,3 @@
+﻿217: const cards = () => ((q('#labTestCats').innerHTML.match(/class="lab-tcard lab-pick-row/g) || []).length);
+294: check('every catalogue test is rendered as a card', cards() === catalog.length, 'cards=' + cards());
+342: check('search also matches the category name', cards() === 3, 'cards=' + cards());

@@ -1,0 +1,43 @@
+﻿== invoices by type/status ==
+  standard / draft: 1
+  standard / paid: 310
+  standard / posted: 3
+  standard / void: 2
+
+== linked ==
+  pharmacy_dispensings links: 0
+  prescriptions draft links:  0
+  visits links:               0
+  sales_order links:          0
+  delivery links:             0
+
+== customers (walk-in markers) ==
+  #119 [WALK] Walk-in Customer
+  total customers: 12
+
+== sample invoices ==
+  #321 INV-00321 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #320 INV-00320 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #319 INV-00319 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #318 INV-00318 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #317 INV-00317 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #316 INV-00316 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #315 INV-00315 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #314 INV-00314 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #313 INV-00313 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #312 INV-00312 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #311 INV-00311 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #310 INV-00310 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #309 INV-00309 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #308 INV-00308 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #307 INV-00307 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #306 INV-00306 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #305 INV-00305 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #304 INV-00304 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #303 INV-00303 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+  #302 INV-00302 type=standard st=paid cust=119[WALK] Walk-in Customer disp= rx= visit=
+
+== doctors / patients / prescriptions ==
+  doctors: 1  users: 4  patients: 11
+  prescriptions: 0  with draft invoice: 0
+  lab orders: 0  lab tests: 1

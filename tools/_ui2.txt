@@ -1,0 +1,22 @@
+﻿
+> tools\_ui.txt:12:FAIL  a card carries name, code, specimen, range, unit and price  ΓÇö aa | AA ┬╖ CSF | N: aa ┬╖ mg/dL | 0.00
+  tools\_ui.txt:13:pass  header carries the lab icon and a checked create button
+> tools\_ui.txt:18:FAIL  search filters the catalogue live  ΓÇö 0 cards: 
+  tools\_ui.txt:19:pass  a search with no hit explains itself
+> tools\_ui.txt:27:pass  selected card is tinted and outlined  ΓÇö oklab(0.210081 -0.00294439 -0.0316202)
+  tools\_ui.txt:28:pass  summary picked the test up with price and category  ΓÇö aa ┬╖ 0.00 ┬╖ AA ┬╖ CSF ┬╖ N: aa
+> tools\_ui.txt:31:FAIL  three selected tests are all listed  ΓÇö rows=1 cards=1
+> tools\_ui.txt:32:pass  total equals the sum of the three prices  ΓÇö 0 = 0 + 0
+> tools\_ui.txt:33:FAIL  counter reports how many are selected  ΓÇö 1 test ┬╖ 1 selected
+> tools\_ui.txt:34:FAIL  clicking a selected card deselects it  ΓÇö rows=0
+> tools\_ui.txt:35:FAIL  and it can be selected again without duplicating
+  tools\_ui.txt:36:pass  Remove deletes just that test and recalculates  ΓÇö 1 ΓåÆ 0 rows, 0 ΓåÆ 0
+> tools\_ui.txt:53:FAIL  create button shows a loading state while saving
+> tools\_ui.txt:54:FAIL  browser check ran to completion  ΓÇö timed out waiting for the modal to close
+  tools\_ui.txt:55:
+> tools\_ui.txt:58:result: 44 passed, 8 failed
+> tools\_ui.txt:59:  failed: a card carries name, code, specimen, range, unit and price | search filters the catalogue live | three selected tests are all listed | counter reports how many are selected | clicking a 
+selected card deselects it | and it can be selected again without duplicating | create button shows a loading state while saving | browser check ran to completion
+
+
+

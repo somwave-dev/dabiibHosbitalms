@@ -1,0 +1,20 @@
+DirectoryIndex frontend/index.html index.php index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+Options -MultiViews
+
+# Block sensitive backend paths
+RewriteRule ^backend/config/ - [F,L]
+RewriteRule ^backend/database/ - [F,L]
+RewriteRule ^backend/storage/ - [F,L]
+
+# API → PHP front controller
+# Relative target works for domain root and for an XAMPP subdirectory (/Look90/).
+# Do not use a leading slash.
+RewriteRule ^api(/.*)?$ backend/public/index.php [QSA,L]
+
+# Site root → app
+RewriteRule ^$ frontend/index.html [L]
+RewriteRule ^index\.php$ frontend/index.html [L]
+</IfModule>

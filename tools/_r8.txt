@@ -1,0 +1,72 @@
+﻿Laboratory status workflow check ΓÇö company 1, branch 1, user 1
+
+  PASS a new order starts Pending with 4 pending tests  ΓÇö ordered {"tests":4,"pending":4,"in_progress":0,"completed":0,"exceptions":0,"closed":0}
+  PASS every test carries its own picklist and result capability  ΓÇö sample_collected,processing,sample_not_collected,patient_left,patient_refused,patient_did_not_return,cancelled
+  PASS collecting a sample stamps the collection time  ΓÇö sample_collected
+  PASS entering a result completes the test and the order becomes Partially completed  ΓÇö partially_completed
+  PASS a processing test counts as in progress, not as an exception  ΓÇö {"tests":4,"pending":2,"in_progress":1,"completed":1,"exceptions":0,"closed":0}
+  PASS Sample lost without a reason is refused  ΓÇö got 422: A reason is required to mark a test as "Sample lost"
+  PASS Sample lost keeps its reason, notes, user and time  ΓÇö Sample lost in laboratory
+  PASS one lost sample never cancels the whole order  ΓÇö partially_completed
+  PASS Patient refused without a reason is refused  ΓÇö got 422: A reason is required to mark a test as "Patient refused"
+  PASS Patient refused lands in the "closed without result" bucket, the lost sample in exceptions  ΓÇö {"tests":4,"pending":0,"in_progress":1,"completed":1,"exceptions":1,"closed":1}
+  PASS a refused test cannot be resulted
+  PASS the Exceptions list finds the order whose sample failed or is missing  ΓÇö 1 of 2 orders
+  PASS the derived status can be filtered on (Partially completed)  ΓÇö 1
+  PASS order rows carry the exception count for the list badge
+  PASS A refused test cannot receive a result  ΓÇö got 422: A test that is "Patient refused" cannot receive a result
+  PASS A lost sample cannot receive a result  ΓÇö got 422: A test that is "Sample lost" cannot receive a result ΓÇö collect a new sample first
+  PASS A cancelled test cannot receive a result  ΓÇö got 422: A test that is "Completed" cannot receive a result
+  PASS A terminal status cannot be moved at all  ΓÇö got 422: A test that is "Patient refused" cannot be moved to "Processing"
+  PASS Repeating the current status is refused (no duplicate updates)  ΓÇö got 422: This test is already "Processing"
+  PASS An unknown status is refused  ΓÇö got 422: Invalid lab status
+  PASS Completed is not reachable through the status endpoint  ΓÇö got 422: A test is completed by entering its result ΓÇö use Enter result
+  PASS A test of another order cannot be moved  ΓÇö got 404: Lab order item not found
+  PASS a terminal test offers no further transition
+  PASS Recollection is refused while the sample is merely processing  ΓÇö got 422: A recollection can only be requested after a lost, rejected or uncollected sample
+  PASS a lost sample moves to Recollection required on the same test row  ΓÇö recollection_required
+  PASS the recollected sample completes on the same row (no duplicate order)  ΓÇö completed
+  PASS Sample rejected stores the laboratory reason
+  PASS a rejected sample asks for a recollection, carrying its own reason
+  PASS the recollection re-enters the normal pipeline  ΓÇö partially_completed
+  PASS Patient left without a reason is refused  ΓÇö got 422: A reason is required to mark a test as "Patient left"
+  PASS Patient left keeps its reason, notes and terminal state  ΓÇö Patient left before sample collection
+  PASS one "patient left" test keeps the order open for its remaining test  ΓÇö ordered
+  PASS Cancelling a test without a reason is refused  ΓÇö got 422: A reason is required to mark a test as "Cancelled"
+  PASS a cancelled test keeps its row and its reason  ΓÇö Ordered in error
+  PASS an order whose every test is closed without a result reads Cancelled  ΓÇö cancelled
+  PASS a completed test cannot be cancelled straight away  ΓÇö got 422: A test that is "Completed" cannot be moved to "Cancelled"
+  PASS the picklist hides override-only targets from a plain bench user
+  PASS reopening a completed test without laborders.override is forbidden  ΓÇö got 403: Forbidden
+  PASS re-moving a cancelled test without laborders.override is forbidden  ΓÇö got 403: Forbidden
+  PASS with laborders.override the picklist offers the correction path
+  PASS an authorized user can withdraw a released result, reason audited
+  PASS the withdrawn test can then be cancelled, keeping the old result value  ΓÇö 5.4
+  PASS the history is newest first and reads as a sentence  ΓÇö Processing ΓåÆ Cancelled
+  PASS every entry carries a time, a user and a readable label  ΓÇö 22 entries
+  PASS the lost sample is still visible in the history
+  PASS the recollection is visible as its own event
+  PASS the released result is in the history with its value
+  PASS the cancelled test shows who closed it and why
+  PASS a mixed order reads Partially completed
+  PASS all tests completed ΓåÆ Completed
+  PASS all tests closed without a result ΓåÆ Cancelled
+  PASS Pending / Sample collected / Processing / empty are derived too
+  PASS cancelling an unknown order is refused  ΓÇö got 404: Lab order not found
+  PASS cancelling an order without a reason is refused  ΓÇö got 422: A reason is required to cancel a lab order
+  PASS the refused cancel left every test of the order untouched  ΓÇö ordered
+  PASS cancelling an order cancels its live tests but never deletes them  ΓÇö cancelled
+  PASS an already cancelled order cannot be cancelled twice  ΓÇö got 422: This lab order is already cancelled
+  PASS an order whose every test has a released result cannot be cancelled  ΓÇö got 422: Every test on this order has a released result ΓÇö cancel the individual tests instead
+  PASS an order where every patient went away derives Cancelled
+  PASS the status changes reach the realtime bus as clinic events  ΓÇö lab_order.created, lab_order_item.status, lab_order.updated, lab_order_item.result_recorded, lab_order_item.recollect
+  PASS the events carry the order, test and patient scope
+  PASS the feed is a delta from the caller cursor, not a full replay
+  PASS the order still has its four tests after every exception  ΓÇö 4
+  PASS the cancelled test kept its released result
+  PASS no laboratory charge was refunded, reversed or rewritten  ΓÇö 15.0000 ΓåÆ 15.0000
+  PASS nothing was deleted from the laboratory tables  ΓÇö 11 tests / 5 orders
+
+(transaction rolled back: yes ΓÇö the database is untouched)
+
+66/66 checks passed

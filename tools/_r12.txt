@@ -1,0 +1,15 @@
+﻿  ok   register table was built
+  ok   exact column order requested  ΓÇö ["Receipt No","Patient Name","Discount ($)","Amount ($)","Account Name","Description","Payment Status","Username","Created At","Action"]
+  ok   row prints the receipt number
+  ok   row prints the patient name
+  ok   discount column prints 0.01
+  ok   amount column prints 4.50
+  ok   account name column
+  ok   description says what the money was for
+  ok   status badge
+  ok   username column
+  ok   created-at column
+  ok   actions include view and print
+  ok   print handler is wired
+
+All payments register checks passed

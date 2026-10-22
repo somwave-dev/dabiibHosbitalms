@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sample sales invoice print — Seven12</title>
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    html, body { background: #e2e8f0; color: #111; margin: 0; padding: 24px; font-family: "Times New Roman", Times, serif; font-size: 13px; font-weight: 600; line-height: 1.45; }
+    .toolbar { max-width: 186mm; margin: 0 auto 16px; display: flex; gap: 10px; align-items: center; font-family: Inter, system-ui, sans-serif; font-weight: 500; }
+    .toolbar button { padding: 8px 16px; border-radius: 8px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: 600; }
+    .toolbar a { color: #1d4ed8; }
+    .sheet { width: 186mm; margin: 0 auto; padding: 0; background: #fff; box-shadow: 0 8px 32px rgba(15,23,42,.12); }
+    .inv-top { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #1e3a5f; padding: 20px 24px 12px; }
+    .inv-co { font-size: 20px; font-weight: 700; }
+    .inv-meta { font-size: 12px; color: #1e293b; line-height: 1.5; }
+    .inv-head-right { text-align: right; max-width: 48%; }
+    .inv-title h1 { margin: 0; font-size: 24px; letter-spacing: .08em; color: #1e3a5f; }
+    .inv-title p { margin: 4px 0 0; font-size: 13px; }
+    .inv-box { display: flex; gap: 16px; margin: 12px 24px 16px; }
+    .inv-box > div { flex: 1; border: 1px solid #64748b; padding: 10px 12px; }
+    .inv-box h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .08em; color: #1e3a5f; }
+    table.doc { width: calc(100% - 48px); margin: 0 24px; border-collapse: collapse; border: 1px solid #1e3a5f; }
+    table.doc th { background: #1e3a5f; color: #fff; text-align: left; padding: 8px 10px; border: 1px solid #1e3a5f; }
+    table.doc td { padding: 7px 10px; border: 1px solid #94a3b8; vertical-align: top; }
+    table.doc .r, table.doc th.r { text-align: right; }
+    .inv-sum { width: 260px; margin: 14px 24px 24px auto; border-collapse: collapse; border: 1px solid #1e3a5f; }
+    .inv-sum td { padding: 7px 12px; border: 1px solid #94a3b8; }
+    .inv-sum .grand td { font-weight: 700; font-size: 15px; background: #f1f5f9; }
+    .inv-foot { margin: 0 24px 24px; border-top: 2px solid #64748b; padding-top: 10px; font-size: 12px; }
+    .pwr { font-size: 11px; color: #475569; margin-top: 4px; }
+    @media print {
+      html, body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet { box-shadow: none; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">Print sample (Ctrl+P)</button>
+    <span>This is the <strong>Abu Hurayra / Seven12</strong> A4 invoice layout used by the app.</span>
+    <a href="index.html#/dashboard">← Back to app</a>
+  </div>
+  <div class="sheet">
+    <div class="inv-top">
+      <div>
+        <div class="inv-co">Your Clinic / Pharmacy Name</div>
+        <div class="inv-meta">Mogadishu<br>Tel: +252 …<br>Email: info@example.com</div>
+      </div>
+      <div class="inv-head-right">
+        <div class="inv-title">
+          <h1>INVOICE</h1>
+          <p><strong>INV-2026-00042</strong><br>Date: 04/10/2026</p>
+        </div>
+      </div>
+    </div>
+    <div class="inv-box">
+      <div>
+        <h3>PATIENT</h3>
+        Ahmed Hassan<br>
+        <span class="inv-meta">+252 61 …</span>
+      </div>
+      <div>
+        <h3>DETAILS</h3>
+        Ref: Sample reference
+      </div>
+    </div>
+    <table class="doc">
+      <thead>
+        <tr><th>No</th><th>Description</th><th class="r">Qty</th><th class="r">Unit price</th><th class="r">Total</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Amoxicillin 500mg caps</td><td class="r">20</td><td class="r">0.50</td><td class="r">10.00</td></tr>
+        <tr><td>2</td><td>Paracetamol 500mg</td><td class="r">10</td><td class="r">0.25</td><td class="r">2.50</td></tr>
+      </tbody>
+    </table>
+    <table class="inv-sum">
+      <tr><td>Subtotal</td><td class="r">12.50</td></tr>
+      <tr><td>Discount</td><td class="r">0.00</td></tr>
+      <tr class="grand"><td>TOTAL</td><td class="r">12.50</td></tr>
+    </table>
+    <div class="inv-foot">
+      <div>Thank you for your business.<div class="pwr">Powered by Seven12</div></div>
+    </div>
+  </div>
+</body>
+</html>

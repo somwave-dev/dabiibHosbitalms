@@ -1,0 +1,28 @@
+﻿7809: * and scoped under `.lab-order-grid`, so no other screen can pick it up.
+7841: .lab-order-grid { display: grid; grid-template-columns: minmax(0, 1fr) 336px; align-items: stretch; }
+7842: .lab-order-main {
+7851: .lab-order-side {
+8021: .lab-cat {
+8028: .lab-cat-head {
+8040: .lab-cat-head:hover { background: color-mix(in srgb, var(--primary) 10%, var(--surface-2)); }
+8041: .lab-cat-head:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+8042: .lab-cat.is-collapsed .lab-cat-body { display: none; }
+8128: .lab-order-grid .lab-pick-list {
+8132: .lab-order-grid .lab-pick-row-grid {
+8250: .lab-cat + .lab-cat { margin-top: 0; }
+8525: .lab-order-grid .lab-pick-row-grid {
+8529: .lab-order-grid .lab-pick-row-grid--actions {
+8532: .lab-order-grid .lab-pick-code,
+8533: .lab-order-grid .lab-pick-spec { display: none; }
+8539: .lab-order-grid .lab-pick-row-grid {
+8543: .lab-order-grid .lab-pick-row-grid--actions {
+8546: .lab-order-grid .lab-pick-code,
+8547: .lab-order-grid .lab-pick-spec,
+8548: .lab-order-grid .lab-pick-unit { display: none; }
+8949: .lab-order-grid { grid-template-columns: minmax(0, 1fr); }
+8951: .lab-order-main,
+8952: .lab-order-side { max-height: none; overflow: visible; }
+8953: .lab-order-main { padding: 10px 10px 0; }
+8954: .lab-order-side { padding: 12px 10px 14px; border-left: 0; border-top: 1px solid var(--border); }
+8966: .lab-order-main { padding: 8px 8px 0; gap: 10px; }
+8967: .lab-order-side { padding: 10px 8px 12px; }

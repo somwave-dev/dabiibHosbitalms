@@ -1,0 +1,41 @@
+﻿  PASS visit order created
+  PASS doctor read from the visit  ΓÇö ali ahmed Mohamed
+  PASS visit doctor is stored on the order  ΓÇö order
+  PASS effective doctor id is set
+  PASS legacy order falls back to the visit doctor  ΓÇö ali ahmed Mohamed
+  PASS legacy doctor source is the visit  ΓÇö visit
+  PASS doctor read from the order
+  PASS doctor source is the order
+  PASS order without a doctor has no doctor name
+  PASS order without a doctor has no doctor source
+  PASS result saved and test completed
+  PASS Enter result is closed once completed
+  PASS Amend is offered to an authorised user
+  PASS a second result is refused by the API  ΓÇö got 422: A test that is "Completed" cannot receive a result
+  PASS amended value stored  ΓÇö 12.4
+  PASS amendment count is 1
+  PASS amendment time recorded
+  PASS audit history has the amendment
+  PASS audit keeps the previous value  ΓÇö 11.2
+  PASS history label names the change  ΓÇö Result amended ΓÇö 11.2 ΓåÆ 12.4
+  PASS an identical amendment is refused  ΓÇö got 422: The amended result is identical to the stored one
+  PASS a test without a result cannot be amended  ΓÇö got 422: Only a completed result can be amended ΓÇö use Enter result first
+  PASS an unknown test cannot be amended  ΓÇö got 404: Lab order item not found
+  PASS Amend is hidden without override
+  PASS Amend is refused without override  ΓÇö got 403: Forbidden
+  PASS has_results includes the resulted order
+  PASS has_results excludes an untouched order
+  PASS result rows expose last_result_at
+  PASS order has a QR token
+  PASS QR resolves to its own order  ΓÇö 13
+  PASS QR response names the request
+  PASS QR response carries no patient data
+  PASS test has a slip number  ΓÇö LAB-20261021-00020
+  PASS tube slip resolves to the order
+  PASS tube slip resolves to the exact test
+  PASS an unknown QR token is refused  ΓÇö got 404: This QR code does not match a laboratory order
+  PASS an empty QR token is refused  ΓÇö got 404: Invalid laboratory QR code
+  PASS a foreign-company QR token is refused  ΓÇö got 404: This QR code does not match a laboratory order
+
+38/38 checks passed.
+OK lab-scan-amend-check

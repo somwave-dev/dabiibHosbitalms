@@ -1,0 +1,8 @@
+﻿873: patientSel.focus();
+1063: win.focus();
+1169: discountEl?.focus();
+1412: win.focus();
+1548: w.focus();
+1994: input.focus();
+2023: input.focus();
+3040: card.querySelector('.lab-res-value')?.focus();

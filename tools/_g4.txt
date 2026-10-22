@@ -1,0 +1,22 @@
+﻿387: if (window.DT?.statusBadge) return DT.statusBadge(status);
+900: if (/status|txn_type|action/i.test(String(key)) && window.DT) return DT.statusBadge(value);
+1312: wrap.innerHTML = `<div class="erp-a4-float no-print" role="toolbar" aria-label="Print controls">
+2190: return `<div class="view-modes no-print" data-mode-key="${this.esc(key)}">${(modes || []).map((m) =>
+2301: return `<div class="card-soft filter-card no-print mb-3">
+2324: return `<div class="card-soft filter-card no-print mb-3">
+356: const wrap = document.querySelector('.sidebar .brand');
+358: const current = wrap.querySelector('.brand-logo, .brand-mark');
+365: const loginBrand = document.querySelector('.login-brand');
+367: const current = loginBrand.querySelector('.brand-logo, .brand-mark');
+372: const nameEl = loginBrand.querySelector('.login-brand-name');
+629: document.querySelectorAll('.modal-backdrop, .swal2-container').forEach((el) => el.remove());
+771: document.querySelector('#togglePw i').className = 'bi ' + (show ? 'bi-eye-slash' : 'bi-eye');
+776: const btn = e.target.querySelector('[type=submit]');
+789: const btn = e.target.querySelector('[type=submit]');
+813: const btn = e.target.querySelector('[type=submit]');
+825: const btn = e.target.querySelector('[type=submit]');
+852: ['#/laboratory/orders', 'thermometer', 'Laboratory', 'laborders.view'],
+935: UI.initTooltips(document.querySelector('.topbar'));
+1132: box.querySelectorAll('[data-n]').forEach((a) => {
+1201: document.querySelectorAll('[data-nav]').forEach((a) => a.classList.remove('active'));
+1204: document.querySelectorAll('[data-nav]').forEach((a) => {

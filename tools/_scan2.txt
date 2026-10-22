@@ -1,0 +1,19 @@
+﻿
+> frontend\assets\js\core\components.js:861:  pills(items, active, hrefBase) {
+  frontend\assets\js\core\components.js:862:    return `<div class="page-tabs-wrap">${this.tabsHtml(items, active, hrefBase)}</div>`;
+  frontend\assets\js\core\components.js:863:  },
+  frontend\assets\js\core\components.js:864:  /**
+  frontend\assets\js\core\components.js:865:   * Repaint an already rendered tab strip in place (live privilege/session
+  frontend\assets\js\core\components.js:866:   * refresh) so newly discovered tabs appear without re-rendering the page.
+  frontend\assets\js\core\components.js:867:   */
+  frontend\assets\js\core\components.js:868:  pillsInto(wrap, items, active, hrefBase) {
+  frontend\assets\js\core\components.js:869:    const target = typeof wrap === 'string' ? document.querySelector(wrap) : wrap;
+  frontend\assets\js\core\components.js:870:    if (!target) return false;
+  frontend\assets\js\core\components.js:871:    target.innerHTML = this.tabsHtml(items, active, hrefBase);
+  frontend\assets\js\core\components.js:872:    return true;
+  frontend\assets\js\core\components.js:873:  },
+  frontend\assets\js\core\components.js:874:  initTooltips(root) {
+  frontend\assets\js\core\components.js:875:    if (!window.bootstrap?.Tooltip) return;
+
+
+

@@ -1,0 +1,17 @@
+﻿
+  tools\lab-status-check.php:195:    /* ============================================================== *
+  tools\lab-status-check.php:196:     * The orders list: the Exceptions tab and the new order status
+  tools\lab-status-check.php:197:     * ============================================================== */
+  tools\lab-status-check.php:198:    $exceptional = $lab->orders(['exceptions' => 1, 'per_page' => 50]);
+  tools\lab-status-check.php:199:    $all = $lab->orders(['per_page' => 50]);
+  tools\lab-status-check.php:200:    $partial = $lab->orders(['status' => 'partially_completed', 'per_page' => 50]);
+> tools\lab-status-check.php:201:    check('the Exceptions list finds the order whose sample failed or is missing',
+  tools\lab-status-check.php:202:        !empty(array_filter($exceptional['rows'], static fn($r) => (int) $r['id'] === $orderId))
+  tools\lab-status-check.php:203:        && !array_filter($exceptional['rows'], static fn($r) => (int) $r['exception_count'] < 1)
+  tools\lab-status-check.php:204:        && (int) $all['total'] > (int) $exceptional['total'],
+  tools\lab-status-check.php:205:        $exceptional['total'] . ' of ' . $all['total'] . ' orders');
+  tools\lab-status-check.php:206:    check('the derived status can be filtered on (Partially completed)',
+  tools\lab-status-check.php:207:        !empty(array_filter($partial['rows'], static fn($r) => (int) $r['id'] === $orderId)), (string) $partial['total']);
+
+
+

@@ -1,0 +1,4 @@
+﻿2307: .pi-sheet-head {
+2322: .pi-meta { display: grid; gap: 0.35rem; min-width: 180px; }
+2323: .pi-meta > div { display: flex; justify-content: space-between; gap: 1.5rem; font-size: 0.875rem; }
+2324: .pi-meta span { color: var(--text-muted); }

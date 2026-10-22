@@ -1,0 +1,13 @@
+﻿296: return `<div class="lab-result-meta small text-muted mb-2">
+317: <textarea class="form-control lab-res-value" rows="3" placeholder="Enter values or summary (e.g. panel results)"></textarea>
+322: <input type="text" class="form-control lab-res-value" inputmode="decimal" placeholder="Enter measured value" autofocus>
+331: const el = scopeEl.querySelector('.lab-res-value');
+2402: out.push(`<button type="button" class="btn btn-sm btn-success lab-result" data-id="${item.id}" data-name="${UI.esc(item.test_name)}" data-unit="${UI.esc(item.result_unit || '')}" data-ref="${UI.esc(item.reference_range || '')}">Enter result</button>`);
+2518: <td>${i.result_value ? `<strong>${UI.esc(i.result_value)}</strong>${labResultFlag(i) ? ` <span class="lab-result-flag is-${labResultFlag(i) === 'H' ? 'high' : 'low'}">${labResultFlag(i)}</span>` : ''}${i.result_at ? `<div class="small text-muted">${UI.esc(UI.dateTime(i.result_at))}</div>` : ''}${Number(i.result_amendments) > 0 ? `<div class="small text-muted"><i class="bi bi-pencil-square me-1"></i>amended ${Number(i.result_amendments)}×</div>` : ''}` : `<span class="lab-pending">${i.status === 'completed' ? '—' : 'Pending'}</span>`}</td>
+2706: ? '<strong>' + UI.esc(item.result_value) + '</strong>' + (labResultFlag(item) ? ` <span class="lab-result-flag is-${labResultFlag(item) === 'H' ? 'high' : 'low'}">${labResultFlag(item)}</span>` : '')
+2828: document.querySelectorAll('.lab-result').forEach((b) => b.addEventListener('click', () => {
+2843: <div class="lab-result-modal">
+2938: <textarea id="labResVal${item.id}" class="form-control lab-res-value" rows="2" placeholder="Enter result..."></textarea>`;
+2942: <input id="labResVal${item.id}" class="form-control lab-res-value" inputmode="decimal" autocomplete="off" placeholder="Enter result...">
+3040: card.querySelector('.lab-res-value')?.focus();
+3077: const dirty = [...document.querySelectorAll('.lab-entry-card .lab-res-value')]

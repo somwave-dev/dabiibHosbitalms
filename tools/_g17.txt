@@ -1,0 +1,9 @@
+﻿9: * The database fixture lives in tools/lab-order-ui-fixture.php (setup/teardown).
+14: const { spawn, execFileSync } = require('child_process');
+78: const fixtureScript = path.join(__dirname, 'lab-order-ui-fixture.php');
+79: const fixture = (action) => {
+82: out = execFileSync('php', [fixtureScript, action], { encoding: 'utf8', cwd: path.join(__dirname, '..') });
+84: throw new Error(`fixture ${action} failed: ${String(err.stderr || err.message).trim().slice(0, 300)}`);
+95: const fix = fixture('setup');
+805: const cleanup = fixture('teardown');
+808: const residue = fixture('status');

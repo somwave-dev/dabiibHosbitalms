@@ -1,0 +1,19 @@
+﻿Billing draft / stock cost check
+------------------------------------------------------------------------
+  PASS open-quantity prescription still creates a draft
+  PASS the open line starts at one editable unit  ΓÇö qty=1.0000
+  PASS the draft carries the branch store  ΓÇö location=1
+  PASS the draft note says open quantities start at 1
+  PASS the prescription remembers its draft
+  PASS posting the draft succeeds  ΓÇö posted
+  PASS posting issues exactly the drafted quantity  ΓÇö moved=1
+  PASS COGS comes from real inventory cost, not the catalog  ΓÇö cogs=0.0575
+  PASS a pharmacy invoice keeps its posted batch cost  ΓÇö unit_cost=0.4000
+  PASS a pharmacy invoice does not need a store
+  PASS posting a pharmacy invoice succeeds  ΓÇö posted
+  PASS posting it does not issue the stock a second time  ΓÇö moved=0
+  PASS COGS uses the posted batch cost  ΓÇö cogs=0.8000
+  PASS pharmacy dispense creates and posts its invoice  ΓÇö invoice=429
+  PASS the dispensed prescription is no longer pending  ΓÇö status=completed
+
+15 checks, 0 failed

@@ -1,0 +1,124 @@
+﻿PASS  tests tab renders a New test button
+PASS  tests tab has no New lab order button
+PASS  New test click handler bound
+PASS  the empty catalogue tells the user to add a test  (<div class="lab-tests-empty"><i class="bi bi-eyedropper"></i>
+        )
+PASS  New test opens the test form  (Lab items registration)
+PASS  orders tab keeps New lab order button
+PASS  orders tab has no New test button
+PASS  New lab order opens the redesigned modal directly
+PASS  large two-column modal shell  (erp-modal-xl)
+PASS  save button, busy text and payload field names kept
+PASS  reusable render structure in place
+PASS  patient search is an ajax lookup on /patients  ({"selKey":"#labOrderPatient","path":"/patients","queryKey":"search","extra":{"pe)
+PASS  tests grouped by their real category
+PASS  tests without a category fall into Uncategorized
+PASS  every catalogue test is rendered as a card  (cards=5)
+PASS  cards show reference range, unit and price
+PASS  no hardcoded test data in the markup
+PASS  patient details load into the patient card
+PASS  summary starts empty and the footer is locked
+PASS  selected cards switch to the is-on state (no full repaint)
+PASS  summary lists each selected test with its price and meta line  (2 tests)
+PASS  subtotal, tax and total follow the selection  (sub=25.00 total=25.00)
+PASS  counter shows selection progress  (5 tests ┬╖ 2 selected)
+PASS  footer unlocks once the order is submittable
+PASS  re-selecting the same test cannot duplicate it
+PASS  remove drops the test from summary and card
+PASS  search filters the catalogue
+PASS  search also matches the category name  (cards=3)
+PASS  no match explains itself
+PASS  clearing the search restores the catalogue
+PASS  submit posts to the same endpoint  (/lab-orders)
+PASS  payload keeps patient, visit, doctor and branch  ({"patient_id":"9","visit_id":55,"doctor_id":3,"branch_id":1,"priority":"urgent","notes":"fasting sample, please rush","i)
+PASS  payload carries each test once  ([{"lab_test_id":"1"}])
+PASS  payload keeps priority and notes
+PASS  success toast raised
+PASS  an untouched discount is left out of the payload
+PASS  patient card refreshes for the newly picked patient
+PASS  summary patient block follows along
+PASS  switching patient clears the visit that belongs to the old one  ({"patient_id":"42","doctor_id":3,"branch_id":1,"priority":"routine","notes":"","items":[{"lab_test_id":"4"}]})
+PASS  caller doctor id survives the patient switch
+PASS  empty catalogue still explains itself
+PASS  a doctor is told why the patient list is short
+PASS  and the lookup asks for their own patients only  ({"per_page":200,"mine":1,"status":"active"})
+PASS  every patient result shows the id, the name and the phone  (#9 ┬╖ MRN-0009 ┬╖ 555-0100)
+PASS  a patient row without a number cannot leak a stray hash
+PASS  the picked patient keeps the phone visible in the field  (Jane Doe ┬╖ 555-0100)
+PASS  a super admin is not scoped and sees no note  ({"per_page":200,"status":"active"})
+PASS  the discount box is offered to a user who may discount  (buttons=2)
+PASS  the amount box carries the company currency
+PASS  percent mode clears the box and relabels it %
+PASS  10% of the 25.00 subtotal comes off the total  (-2.50 / 22.50)
+PASS  the hint shows the arithmetic behind the number  (10% of 25.00 = 2.50)
+PASS  an amount can never take the total below zero  (0.00 / Capped at the 25.00 subtotal)
+PASS  Enter inside the discount box cannot submit the order
+PASS  the clear button drops the discount again
+PASS  a live discount gets its own line in the totals
+PASS  the discount reaches the server as an absolute amount  ({"patient_id":"9","visit_id":55,"doctor_id":3,"branch_id":1,"priority":"routine","notes":"discounted, walk-in")
+PASS  Clear all is offered while tests are picked
+PASS  Clear all empties the order and locks the footer again  (0 tests)
+PASS  no discount box without laborders.discount
+PASS  the discount line stays hidden in the totals
+PASS  the test form keeps the category and its shortcut on one row
+PASS  the category picker is a card grid, not a visible select
+PASS  the category select stays in the form for submission but is hidden
+PASS  picking a category card sets the submitted category  (2)
+PASS  the unit is a picklist built from the shared list  (34 options)
+PASS  specimen is a searchable picklist too
+PASS  both picklists have a compact + Add New panel
+PASS  the test form heading is not repeated inside the modal body
+PASS  the shortcut hands the shared quick-add the category select  ([object Object])
+PASS  and asks quickAdd for a lab category  (lab_category)
+PASS  the new category is confirmed and the button is usable again  (Category "Microbiology" added)
+PASS  the form keeps every catalogue field the API accepts  (name, code, category, specimen, unit, price)
+PASS  a unit saved before the picklist existed stays selectable
+PASS  the order view lists the tests of the order
+PASS  Enter result is bound to the row it belongs to
+PASS  the result form names the test that was clicked  (Enter result ΓÇö Lipid Profile)
+PASS  the result form shows the unit and the range the test reports in
+PASS  a numeric test asks for one measured value, no unit picker
+PASS  the picked unit travels with the result to the item endpoint  (/lab-orders/7/items/11/result)
+PASS  a saved result is confirmed to the user
+PASS  a qualitative test offers its possible answers instead of a number
+PASS  a picked answer is posted as the result value  (/lab-orders/7/items/13/result)
+PASS  a test with no unit posts no unit key at all  (undefined)
+PASS  without laborders.process nothing can be collected or entered  (5211 chars)
+PASS  clinic.js loads next to clinic-lab.js
+PASS  the picker posts into a patient_id field
+PASS  Find patient is an ajax lookup on /patients, not a prefetched list  ({"path":"/patients","queryKey":"search"})
+PASS  Find patient results show the id, the name and the phone  (9 ΓÇö Jane Doe (555-0100))
+PASS  the option sub-line carries the MRN  (MRN MRN-0009 ┬╖ 555-0100)
+PASS  a patient without an MRN or phone still shows the id and the name  (42 ΓÇö No Contact)
+PASS  the picker still only calls back when a row is chosen
+PASS  the bench screen shows the derived order status and what is outstanding
+PASS  the details panel carries patient, order, authorship and specimen facts
+PASS  the tests table has separate code and specimen columns
+PASS  the order offers request and result printing
+PASS  every test keeps its own status and the reason of its exception
+PASS  a completed test offers its result, not result entry
+PASS  a lost sample offers the recollection request and the status modal
+PASS  a terminal test still offers its details
+PASS  the recollection attempt is visible on the row
+PASS  the status history is on the page with reason, user and label
+PASS  the detail page subscribes to its own order on the realtime bus  ({"events":["lab_order.*","lab_order_item.*"],"scope":{"lab_order_id":8}})
+PASS  another station's change refetches and repaints without a page refresh  (["/lab-orders/8"])
+PASS  a missed batch (gap) repaints from the server too  (["/lab-orders/8"])
+PASS  Update status opens the status modal for the clicked test  (Update laboratory test)
+PASS  the picklist offers only the transitions the backend allows
+PASS  a status that demands a reason is flagged in the picklist
+PASS  the reason box offers the laboratory reason prompts
+PASS  the modal states that payment is not touched here
+PASS  saving a status posts status + reason + notes to that test  (/lab-orders/8/items/21/status)
+PASS  a saved status never reloads the browser page  (0)
+PASS  Request recollection asks the user to confirm
+PASS  the recollection carries the reason of the failed sample  (/lab-orders/8/items/22/recollect)
+PASS  and it resolves through the API
+PASS  clicking Collect asks first instead of posting straight away  (0)
+PASS  one confirmation posts the status change exactly once  (1)
+PASS  our own write is not fetched twice (no repaint storm)  ([])
+PASS  cancelling an order asks for a reason in a modal, not a bare confirm  (Cancel lab order)
+PASS  the order cancel carries its reason for the audit trail  (/lab-orders/8/cancel)
+PASS  Enter result refuses a test whose sample is gone  (This test cannot receive a result in its current status)
+
+121/121 checks passed

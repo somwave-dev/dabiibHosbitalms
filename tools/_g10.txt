@@ -1,0 +1,13 @@
+﻿253: window.addEventListener('hashchange', () => this.route());
+284: const parts = pathPart.split('/').filter(Boolean);
+461: this.route();
+547: const parts = cur.parts;
+572: * pass it back to isActiveRoute()/setPageHtml() after the await: if the user
+782: this.route();
+946: this.route();
+955: this.route();
+1156: async route() {
+1160: const parts = hash.split('/').filter(Boolean);
+1168: this._current = { name, hash, parts };
+1178: return this.route();
+1189: return this.route();

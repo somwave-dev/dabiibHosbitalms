@@ -1,0 +1,52 @@
+﻿27: * working); read them as Pending → In progress. `partially_completed` is new
+30: public const ORDER_STATUSES = ['ordered', 'sample_collected', 'processing', 'partially_completed', 'completed', 'cancelled'];
+38: 'ordered', 'sample_collected', 'processing', 'completed', 'cancelled',
+44: * Statuses that may receive a result: a test is completed by its result, so
+65: public const SENSITIVE_STATUSES = ['completed', 'cancelled'];
+72: 'completed' => 'Completed',
+86: *   ordered → sample_collected → processing → completed   (via Enter result)
+106: 'completed' => ['processing'],   // override only: withdraw a released result
+516: "SELECT COUNT(*) c FROM lab_orders WHERE company_id = ? AND status IN ('sample_collected','processing','partially_completed')",
+519: $completed = (int) (DB::fetch(
+520: "SELECT COUNT(*) c FROM lab_orders WHERE company_id = ? AND status = 'completed'",
+529: 'completed' => $completed,
+543: if (in_array((string) $order['status'], ['completed', 'cancelled'], true)) {
+572: $where[] = "o.status IN ('sample_collected','processing','partially_completed')";
+584: $where[] = "EXISTS (SELECT 1 FROM lab_order_items li WHERE li.lab_order_id = o.id AND li.status = 'completed')";
+595: $where[] = "o.status NOT IN ('completed','cancelled')";
+639: (SELECT COUNT(*) FROM lab_order_items li WHERE li.lab_order_id = o.id AND li.status = "completed") AS completed_count,
+700: $row['items'][$i]['can_enter_result'] = in_array($status, self::RESULT_STATUSES, true);
+702: // A released (completed) result is only editable through the audited
+704: $row['items'][$i]['can_amend_result'] = $status === 'completed'
+874: * → reason when the status demands one. A completed test is never reachable
+875: * from here: it is completed by entering a result.
+884: if ($status === 'completed') {
+885: throw new AppException('A test is completed by entering its result — use Enter result', 422);
+927: * A completed test cannot re-enter the normal result flow (saveResult only
+936: if ((string) $item['status'] !== 'completed') {
+937: throw new AppException('Only a completed result can be amended — use Enter result first', 422);
+949: 'status' => 'completed',
+950: 'label' => self::statusLabel('completed'),
+974: 'status' => 'completed',
+975: 'label' => self::statusLabel('completed'),
+1086: * Enter a result for a lab order item and mark it completed.
+1097: $message = 'A test that is "' . self::statusLabel((string) $item['status']) . '" cannot receive a result';
+1114: 'status' => 'completed',
+1129: 'status' => 'completed',
+1130: 'label' => self::statusLabel('completed'),
+1143: * Reads as: every test completed → Completed; every test closed without a
+1145: * some completed but not all → Partially completed; otherwise still on the
+1155: $completed = 0;
+1161: if ($status === 'completed') {
+1162: $completed++;
+1171: if ($completed === $total) {
+1172: return 'completed';
+1177: if ($completed > 0) {
+1178: return 'partially_completed';
+1216: * reads "Cancelled" while a mixed one stays "Partially completed".
+1229: if ($items && !array_diff(array_column($items, 'status'), ['completed'])) {
+1242: if ($from === 'completed' || in_array($from, self::CLOSED_STATUSES, true)) {
+1272: $counts = ['tests' => count($items), 'pending' => 0, 'in_progress' => 0, 'completed' => 0, 'exceptions' => 0, 'closed' => 0];
+1275: if ($status === 'completed') {
+1276: $counts['completed']++;
+1356: return 'Result recorded — ' . ($entry['to_label'] ?: 'Completed');

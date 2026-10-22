@@ -1,0 +1,2 @@
+﻿112: function labRenderCategorySections(groups, renderRow, sectionOpts = {}) {
+658: host.innerHTML = labRenderCategorySections(groups, renderTestCard);

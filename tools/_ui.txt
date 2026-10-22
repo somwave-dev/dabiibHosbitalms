@@ -1,0 +1,27 @@
+﻿lab order UI check ΓÇö http://localhost:8080/seven12/frontend/#/laboratory/orders
+
+pass  probe admin signs in through the UI
+pass  New lab order button opens the redesigned modal
+pass  modal renders as the large xl dialog  ΓÇö modal-dialog erp-modal-xl  modal-dialog-centered modal-dialog-scrollable
+   viewport: 1440 | doc: 1440 | dpr: 1 | <=1100px media: false | app.css linked: true | app.css rules: 1927 | xl rule: true
+pass  dialog is 90-95vw wide on a 1440px screen  ΓÇö 1320px
+pass  desktop shows the two-column layout  ΓÇö columns=2
+pass  every seeded test is rendered as a picker card  ΓÇö 3 cards / 3 active tests
+pass  cards sit in a responsive grid of 4ΓÇô5 per row  ΓÇö columns=4
+pass  rows are grouped under their real categories  ΓÇö 3 headings / 3 used: __Probe Biochemistry, __Probe Haematology, Microbiology
+pass  a card carries name, code/specimen, range/unit and price  ΓÇö __Probe Blood Glucose | PGLU ┬╖ Blood | N: 70-110 ┬╖ mg/dL | 5.00
+pass  header carries the lab icon and a checked create button
+pass  create button starts disabled; summary starts empty
+pass  search box and notes keep their placeholders
+pass  priority stays the original `priority` field
+pass  patient section asks for a patient first
+pass  search filters the catalogue live  ΓÇö 1 cards: __Probe Blood Glucose
+FAIL  a search with no hit explains itself
+pass  clearing the search restores every card
+FAIL  browser check ran to completion  ΓÇö timed out waiting for the Select2 search field
+   page errors: exception: Uncaught TypeError: Cannot read properties of null (reading 'focus')
+
+cleanup: removed 0 order(s), 1 patient(s), 1 probe user(s)
+pass  no probe rows left behind  ΓÇö {"probe_users":0,"probe_patients":0,"probe_tests":0,"lab_orders":0,"lab_order_items":0,"lab_test_categories":1,"lab_tests":1,"patients":11}
+result: 17 passed, 2 failed
+  failed: a search with no hit explains itself | browser check ran to completion

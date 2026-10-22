@@ -1,0 +1,3 @@
+﻿587: resultBtns: document.querySelectorAll('.lab-result').length,
+632: firstRowResult: row.querySelectorAll('.lab-result').length,
+697: rowResults: row.querySelectorAll('.lab-result').length,

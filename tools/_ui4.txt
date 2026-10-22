@@ -1,0 +1,18 @@
+﻿pass  every seeded test is rendered as a picker card  ΓÇö 3 cards / 3 active tests
+pass  cards sit in a responsive grid of 4ΓÇô5 per row  ΓÇö columns=4
+pass  a card carries name, code/specimen, range/unit and price  ΓÇö __Probe Blood Glucose | PGLU ┬╖ Blood | N: 70-110 ┬╖ mg/dL | 5.00
+pass  order detail lists every test with its flow counters  ΓÇö 2 rows ┬╖ Tests 2 / Completed 0 / On the bench 0 / Not started 2
+pass  a fresh order offers Collect, Enter result and Update status on every test  ΓÇö collect=2 status=2 result=2 of 2
+pass  the derived order status starts as Pending  ΓÇö Pending
+pass  Collect asks before it changes the sample  ΓÇö Mark sample collected?
+pass  Collect stores Sample collected and the order status follows it  ΓÇö sample_collected ┬╖ order sample_collected
+pass  only the collected test loses its Collect button  ΓÇö 1 left, first row collect=0, result=1
+pass  a status that must be justified marks its reason as required  ΓÇö required=true ┬╖ Sample collected
+pass  the test now waits for a new sample, with the reason stored  ΓÇö recollection_required ┬╖ Sample lost in laboratory
+pass  the recollection request is stamped and counted  ΓÇö 1 attempt(s) ┬╖ 2026-10-21 20:08:51
+pass  the status history keeps every step, with reason and user  ΓÇö 6 events: Recollection requested21-10-2026 20:08 Test: ~ Sample collected ΓåÆ Processing21-10-2026 20:0 ~ Sample collected ΓåÆ Sample lost21-10-2026 20: ~ Pending ΓåÆ Sample collected21-10-2026 20:08 b ~ Pending ΓåÆ Sample collected21-10-2026 20:08 T ~ Order raised21-10-2026 20:08 by Lab UI Probe
+pass  a test awaiting a new sample cannot receive a result  ΓÇö result=0 collect="Collect new sample"
+pass  collecting the new sample never duplicates the test  ΓÇö 2 item(s), same id=true, attempt 1
+pass  the recollection count survives the new sample and the total is intact  ΓÇö sample_collected ┬╖ 5
+pass  a test cannot be completed without a result  ΓÇö 422 A test is completed by entering its result ΓÇö use Enter result
+pass  the refused attempts changed nothing  ΓÇö sample_collected ┬╖ order sample_collected

@@ -1,0 +1,5 @@
+﻿44: querySelectorAll: (sel) => groups[sel] || [],
+71: // Handlers the page binds through querySelectorAll (priority and discount
+119: querySelectorAll: (sel) => groups[sel] || [],
+294: check('every catalogue test is rendered as a card', cards() === catalog.length, 'cards=' + cards());
+342: check('search also matches the category name', cards() === 3, 'cards=' + cards());

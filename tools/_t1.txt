@@ -1,0 +1,32 @@
+﻿  PASS draft invoice ΓåÆ Doctor Prescription  ΓÇö prescription
+  PASS draft invoice ΓåÆ prescription reference  ΓÇö RX-TST-747902
+  PASS draft invoice ΓåÆ prescription route  ΓÇö #/prescriptions/view/24
+  PASS draft invoice ΓåÆ patient + MRN
+  PASS draft invoice ΓåÆ prescribing doctor  ΓÇö ali ahmed Mohamed
+  PASS dispensed invoice ΓåÆ prescription
+  PASS dispensing is the recorded basis  ΓÇö dispensing
+  PASS visit invoice ΓåÆ Hospital Visit  ΓÇö visit
+  PASS visit invoice ΓåÆ visit number
+  PASS visit invoice ΓåÆ visit route
+  PASS visit invoice ΓåÆ treating doctor
+  PASS POS invoice ΓåÆ Pharmacy POS
+  PASS POS invoice ΓåÆ walk-in detail  ΓÇö Walk-in counter sale
+  PASS walk-in invoice ΓåÆ Walk-in Sale
+  PASS named account ΓåÆ Customer Sale
+  PASS unlinked invoice ΓåÆ Unknown / Legacy Source  ΓÇö unknown
+  PASS unknown invoice label is explicit
+  PASS imported invoice ΓåÆ Unknown / Legacy Source  ΓÇö unknown
+  PASS imported invoice is marked legacy  ΓÇö legacy
+  PASS legacy note ΓåÆ prescription
+  PASS legacy note is flagged as legacy
+  PASS legacy note ΓåÆ correct prescription id
+  PASS broken note falls back to the account  ΓÇö customer
+  PASS parseNote reads "(Rx ΓÇª)"
+  PASS parseNote reads Consultation
+  PASS parseNote ignores unrelated notes
+  PASS foreign prescription note is not linked  ΓÇö customer
+  PASS getInvoice attaches the source  ΓÇö visit
+  PASS getInvoice source has a route
+
+29/29 checks passed.
+OK sales-source-check
