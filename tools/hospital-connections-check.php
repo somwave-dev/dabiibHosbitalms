@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Hubi saddexda hospital connection — mid walba database u gaar ah.
+ * Hubi connections-ka site kasta — mid walba database u gaar ah.
  *
  *   php tools/hospital-connections-check.php
  */
@@ -24,6 +24,7 @@ $hospitals = [
     'daryeel_hospital' => 'Daryeel Hospital',
     'weylow_hospital' => 'Weylow Hospital',
     'alla_aamin_hospital' => 'Alla Aamin Hospital',
+    'idamn_pharmacy' => 'Idamn Pharmacy',
 ];
 
 $fail = 0;

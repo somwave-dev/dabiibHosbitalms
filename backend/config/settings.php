@@ -21,7 +21,7 @@ $settings = [
     /**
      * Host → hospital profile. Each hostname maps to exactly one DB connection
      * and its own session cookie name so logins/data never mix between hospitals.
-     * CLI / cron: set DB_CONNECTION in .env (daryeel_hospital | weylow_hospital | alla_aamin_hospital).
+     * CLI / cron: set DB_CONNECTION in .env (daryeel_hospital | weylow_hospital | alla_aamin_hospital | idamn_pharmacy).
      * DB_* in .env overrides host/port/user/pass for the active profile only.
      */
     'host_profiles' => [
@@ -39,6 +39,11 @@ $settings = [
             'connection' => 'alla_aamin_hospital',
             'name' => 'Alla Aamin Hospital',
             'session_name' => 'ERP_Alla_Aamin_Hospital',
+        ],
+        'idamn-pharmacy.local' => [
+            'connection' => 'idamn_pharmacy',
+            'name' => 'Idamn Pharmacy',
+            'session_name' => 'ERP_Idamn_Pharmacy',
         ],
         'localhost' => [
             'connection' => 'daryeel_hospital',
@@ -75,6 +80,14 @@ $settings = [
                 'host' => '127.0.0.1',
                 'port' => '3306',
                 'name' => 'Alla_Aamin_Hospital',
+                'user' => 'root',
+                'pass' => '',
+                'charset' => 'utf8mb4',
+            ],
+            'idamn_pharmacy' => [
+                'host' => '127.0.0.1',
+                'port' => '3306',
+                'name' => 'idamn_pharmacy',
                 'user' => 'root',
                 'pass' => '',
                 'charset' => 'utf8mb4',

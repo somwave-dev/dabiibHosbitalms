@@ -33,6 +33,14 @@ return [
                 'pass' => 'YOUR_DB_PASSWORD',
                 'charset' => 'utf8mb4',
             ],
+            'idamn_pharmacy' => [
+                'host' => 'localhost',
+                'port' => '3306',
+                'name' => 'idamn_pharmacy',
+                'user' => 'YOUR_DB_USER',
+                'pass' => 'YOUR_DB_PASSWORD',
+                'charset' => 'utf8mb4',
+            ],
         ],
     ],
 ];
